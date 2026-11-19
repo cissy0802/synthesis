@@ -379,6 +379,48 @@
         "无常",
         "健康寿命"
       ]
+    },
+    {
+      "id": "syn-11",
+      "slug": "suffering",
+      "title_zh": "苦：两支箭，和一颗没碰到皮肉的钉子",
+      "title_en": "Suffering: Two Arrows, and a Nail That Never Touched the Skin",
+      "genre": "B",
+      "published": "2026-11",
+      "pages": {
+        "zh": "/synthesis/suffering.html",
+        "en": "/synthesis/suffering.en.html"
+      },
+      "sources": [
+        "/neuroscience/pain-topic53.html",
+        "/health-longevity/pain-science-day40.html",
+        "/buddhism/impermanence-day20.html",
+        "/buddhism/agama-day14.html",
+        "/deep-reading/dhammapada-read35.html",
+        "/deep-reading/why-buddhism-is-true-read956.html",
+        "/deep-reading/world-as-will-read69.html",
+        "/psychology/cbt-day4.html",
+        "/psychology/emotion-regulation-day51.html",
+        "/buddhism/meditation-day12.html",
+        "/buddhism/theravada-day26.html",
+        "/health-longevity/chronic-pain-plan.html",
+        "/philosophy/happiness-day18.html",
+        "/psychology/loneliness-day37.html",
+        "/buddhism/compassion-day19.html",
+        "/neuroscience/meditation-topic20.html",
+        "/deep-reading/mans-search-for-meaning-read16.html",
+        "/mental-models/consciousness-awareness-day21.html"
+      ],
+      "keywords": [
+        "苦",
+        "疼痛",
+        "dukkha",
+        "两支箭",
+        "中枢敏化",
+        "恐惧-回避",
+        "疼痛再加工疗法",
+        "正念减压"
+      ]
     }
   ]
 }

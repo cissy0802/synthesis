@@ -172,12 +172,22 @@ Hub 层的长文路线图。**这条线的目的是把存量变成网络,而不�
 - 未用上的备选源：`health-longevity/cancer-prevention-day31`、`resilience-day30`、`chronic-pain-plan` · `buddhism/ethics-day35`、`theravada-day26` · `deep-reading/myth-of-sisyphus-read77`、`iliad-read36`、`better-angels-read82`、`dying-for-a-paycheck-read975` · `book-recommendations/inner-darkness-book31`
 - 反模仿：Syn 9「一条反直觉劝告切入 + 九节不编号 + 函数曲线型 SVG」。本篇从**一项反直觉的试验结果**（少治的一组活得更久）切入，五个领域各一节、**九节不编号**，后半段围绕「四格 + 终点」这张分工表组织；SVG 一张，本线第一次用**「时间带 + 分工表」上下合一**的形态（上段一条从此刻到终点再到死后的时间带、四个编号落在各自的段上，下段五行表给出每格的对待方式与负责者）。
 
+### Syn 11. 苦：两支箭，和一颗没碰到皮肉的钉子 〔B〕 ✅ 2026-11
+- 页面：`suffering.html` × zh/en · <https://hub.cissychen.com/synthesis/suffering.html>
+- 共通点：「苦」（dukkha）和「pain」在翻译层确实对不上，一个是有输入的神经信号，一个是连「得到了」都算进去的不满足；但疼痛科学、《箭经》与 CBT/ACT 撞上的是**同一个结构**：① 两层：伤害感受 / 疼痛、身受 / 心受、事件 / 解释（下层是输入，上层是对输入的判断，疼痛科学叫「保护性推断」）；② 一个正反馈环：恐惧—回避（疼痛→灾难化→回避→失用与敏化→更痛）与佛学站读出的十二支环（爱→取→有→生→苦→更深无明）同构；③ 一根杠杆：在感受和反应之间撑开缝（葛印卡「对受不起反应」、赖特「在感受与渴爱之间插缝」、ACT 认知解离、疼痛再加工疗法）。另有两站各自独立引用的烟雾报警器原理（内瑟）：疼痛与焦虑偏灵是设计如此。
+- 承重证据：**Ashar 2022**（JAMA Psychiatry，151 名慢性背痛）：完全不碰组织的疼痛再加工疗法治疗后 66% 不痛或几乎不痛，安慰剂 20%、常规治疗约 10%，一年后大体保持（单项研究，照带）。若慢性痛是组织读数，这个结果不该成立；在「两层 + 环」模型里是预期之内。旁证：Cherkin 2016 MBSR（源自身念处、受念处）与 CBT 优于常规治疗；反面是 SPACE（Krebs 2018）阿片 12 个月不优于非阿片药。压输入没换来更多，动环换来了。
+- 互联换来了什么：① **医学拿到分层的尺**：疼痛强度与功能分开记、次日回基线的红线、ACT 用于无法消除的慢性痛；② **佛学诊断拿到机制说明书**：赖特的进化论版 dukkha（快感被设计成短暂）、叔本华钟摆接上贝里奇的「想要 / 喜欢」、正念改变疼痛「难受感」相关脑区而非感觉强度；③ **照护者拿到防耗竭的区分**：艾森伯格的社会性疼痛与身体疼痛脑区重叠，辛格区分共苦（易耗竭）与慈悲（可持续）。
+- 边界判据（四问）：① **这支箭真是给定的吗？**（《箭经》与正念说法把第一箭当给定；疼痛科学：安慰剂在脊髓层面调小、中枢敏化调大、疼痛再加工疗法让「疼」本身几乎消失，对慢性痛「只拔第二支」说少了；另一半：可调不等于可命令，「痛在脑里」不等于「装的」，盒中甲虫：从相信病人开始；女性慢性痛被打发成情绪问题的历史）② **这份痛还在报告该处理的东西吗？**（红旗先就医；接纳的是内在体验不是外在处境；弗兰克尔：能避的苦就避；珀泽「麦当劳式正念」）③ **说的是哪一种苦？**（疼痛科学对「一切有为法是苦」没有工具；演化推不出人生本质是苦；叔本华「痛苦是积极的」是形而上学判断且东方知识多为二手；汤普森批赖特的循环论证，赖特自己只主张「诊断与药方大体对」）④ **数字从哪里来、比的是什么？**（Goyal 2014 冥想小到中等、不优于运动等；《注意炒作》2018；Ashar 单项、Baliki 观察性；思维模型站「90%」「30–50%」页面无出处）。
+- **边界服务于共通点，不是挑错**：《箭经》的划线不是错，是问题不同，它针对心受；疼痛科学把同一条线往信号一侧推了一格。赖特对「真」的限定当作诚实借用的范例来写。
+- 分档：**能量的就量**（疼痛强度与功能分开记、次日基线、RCT 结局：66% vs 20%、MBSR/CBT vs 常规、阿片 vs 非阿片）；**说得出动哪一层哪一环的当模型用**（闸门与下行调节、中枢敏化、恐惧—回避环、受→爱杠杆、烟雾报警器、两支箭，用前先过第一、二问）；**哪一层都指不到的承认是修辞**（「痛都是想出来的」「一切皆苦已被科学证实」「90% 的苦来自第二支箭」）。
+- 源页：18 篇 / 7 站 —— `neuroscience/pain-topic53`（主锚：伤害感受≠疼痛、比彻、钉子病例、闸门与下行、安慰剂纳洛酮与脊髓、中枢敏化、Baliki、恐惧—回避、Ashar 2022、盒中甲虫）、`meditation-topic20`（Goyal 2014） · `health-longevity/pain-science-day40`（ICD-11、Brinjikji、SPACE、Cherkin 2016、烟雾报警器、二箭越界框）、`chronic-pain-plan`（红绿灯与次日基线） · `buddhism/impermanence-day20`（无常→抓→苦）、`agama-day14`（十二支正反馈环与受→爱杠杆）、`theravada-day26`（葛印卡不起反应）、`meditation-day12`（MBSR 源自身受念处）、`compassion-day19`（辛格共苦 vs 慈悲） · `psychology/cbt-day4`（认知三角、ACT）、`emotion-regulation-day51`（第二支箭、接纳不等于认命）、`loneliness-day37`（艾森伯格、卡乔波） · `philosophy/happiness-day18`（箭经原文、叔本华钟摆、贝里奇、正念不改感觉强度、演化推不出人生是苦） · `deep-reading/why-buddhism-is-true-read956`（赖特的 dukkha 机制、烟雾报警器、汤普森、注意炒作、麦当劳式正念）、`dhammapada-read35`（三相与 dukkha 释义）、`world-as-will-read69`（钟摆、二手东方知识）、`mans-search-for-meaning-read16`（能避的苦就避） · `mental-models/consciousness-awareness-day21`（双箭模型与无出处的 90% / 30–50%）
+- 与原路线图的偏差：原条目写 `buddhism`「11 页，苦谛」，实读后佛学站没有专讲苦谛的成篇页，「苦」散在无常、阿含、上座部、禅修、慈悲五期，按机制挑用；另补 `neuroscience`（原条目未列，但 `pain-topic53` 是全篇主锚）。钩子保留「翻译层就对不上」，但重心从「两者不同」移到「为什么仍是同一个结构」，不同之处收进断裂点第三问。
+- 未用上的备选源：`health-longevity/joints-day19`、`injury-rehab-day47`、`palliative-care-day44`（癌痛与三阶梯）、`traditional-medicine-day45` · `psychology/self-compassion-day6`、`psychotherapy-day27` · `philosophy/awakening-liberation-day21` · `deep-reading/power-of-now-read982`、`when-things-fall-apart-read983`（施受法）、`wisdom-of-life-read928` · `neuroscience/ref-cingulate`、`neuroplasticity-rehab-topic30` · `book-recommendations/modern-buddhism-book14`
+- 反模仿：Syn 10「一项反直觉试验切入 + 五个领域各一节 + 九节不编号 + 时间带与分工表 SVG + 五问」。本篇从**两个方向相反的病例**（没受伤的人疼得要打针、重伤的士兵不要止痛药）加一部佛经切入；**八节不编号**，领域不按站平铺，而按「痛 / 苦」两个对象各一节，心理学并进共通点那节当作「已经接上的证据」；边界改为**四问**；SVG 一张，本线第一次用**「链条 + 划线对照」**形态（上段五格因果链加一条反馈环、上方一个「乐受」旁路，下段三行横条标出《箭经》、疼痛科学、赖特与叔本华各把「给定 / 可改」的线划在链条哪一格）。
+
 ## 第一梯队(材料厚 + 钩子锋利)
 
 ## 第二梯队(成立,材料够)
-
-- **Syn 11: 苦 / 疼痛** 〔B〕— 「苦」(dukkha)和「pain」在翻译层就不是一回事:一个是生理信号,一个是存在论判断。
-  源:`buddhism`(11 页,苦谛) · `health-longevity`(疼痛生理) · `psychology`(慢性痛与情绪) · `philosophy` · `mental-models` · `deep-reading`
 
 - **Syn 12: 幂律与长尾** 〔A〕— 断裂:大量被声称的「幂律」其实是对数正态,**误判会毁掉风险模型**。
   源:`mental-models`(6 页) · `ai-ml`(scaling law) · `investing`(尾部风险) · `cs-papers-deepread` · `mathematics` · `meta-knowledge`
