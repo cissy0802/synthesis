@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Power Laws: One Straight Line, Three Claim Tickets of Different Value · Synthesis 12</title>
+<meta content="Venture fund returns, IT project overruns and the error of large language models all plot as a straight line on log-log paper. This essay explains why the first two really are the same thing, how theorems proved in probability theory were picked up directly by project management and process scheduling, why scaling laws only get half of it, and how much each of the three claims hiding under the word power law can actually back." name="description"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Serif SC","Songti SC",serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0a0e1a 100%);color:#e4e6eb;line-height:1.95;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+.lang-toggle{position:fixed;top:18px;right:18px;background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:5px;display:flex;z-index:100;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem}
+.lang-toggle a{padding:5px 12px;border-radius:14px;color:#a0a8c0;text-decoration:none;transition:all 0.15s}
+.lang-toggle a.active{background:#7b61ff;color:#fff;font-weight:700}
+.lang-toggle a:not(.active):hover{background:rgba(255,255,255,0.08);color:#fff}
+header{text-align:center;padding:40px 0 8px}
+header .kicker{font-size:0.78rem;color:#7b61ff;letter-spacing:2px;text-transform:uppercase;font-family:"SF Mono",Menlo,monospace;margin-bottom:14px}
+header h1{font-size:1.9rem;font-weight:800;line-height:1.5;background:linear-gradient(135deg,#00d4ff 0%,#7b61ff 50%,#ff6ec4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+header .meta{font-size:0.82rem;color:#6a7080;font-family:"SF Mono",Menlo,monospace}
+.lede{margin:32px 0 8px;padding:18px 22px;background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;border-radius:0 10px 10px 0;color:#c9cede;font-size:0.98rem}
+h2{font-size:1.35rem;font-weight:700;color:#fff;margin:52px 0 18px;padding-left:14px;border-left:4px solid #7b61ff;line-height:1.5}
+h3{font-size:1.05rem;font-weight:700;color:#c4b8ff;margin:32px 0 10px}
+p{margin:14px 0;color:#c9cede}
+strong{color:#fff}
+a{color:#7b61ff;text-decoration:none}
+a:hover{color:#00d4ff}
+ul,ol{margin:14px 0 14px 1.6em;color:#c9cede}
+li{margin:7px 0}
+code{font-family:"SF Mono",Menlo,monospace;font-size:0.86em;background:rgba(0,212,255,0.1);color:#7dd8f0;padding:1px 6px;border-radius:5px}
+pre{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;overflow-x:auto;margin:18px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.76rem;line-height:1.6;color:#a8d8e8}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+blockquote{margin:18px 0;padding:14px 20px;background:rgba(255,255,255,0.03);border-left:3px solid #00d4ff;border-radius:0 10px 10px 0;color:#a8b0c0;font-size:0.92rem}
+.principle{margin:14px 0;padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px}
+.principle b{color:#00d4ff}
+.source{margin:16px 0;padding:11px 16px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.14);border-radius:9px;font-size:0.85rem;color:#8fa5b8;font-family:"SF Mono",Menlo,monospace}
+.source b{color:#7dd8f0;font-weight:600}
+.source a{color:#7dd8f0}
+.source a:hover{color:#fff}
+.sec{padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,0.09)}
+.sec:last-of-type{border-bottom:none;padding-bottom:0}
+.sec>h2:first-child{margin-top:44px}
+footer{text-align:center;padding:56px 0 12px;font-size:0.78rem;color:#5a6378;font-family:"SF Mono",Menlo,monospace}
+footer a{color:#7b61ff}
+@media(max-width:700px){header h1{font-size:1.4rem}.container{padding:32px 16px 60px}h2{font-size:1.2rem}}
+.takeaways{counter-reset:tk;list-style:none;margin:18px 0 0;padding:0;border:1px solid rgba(123,97,255,0.28);border-radius:12px;background:rgba(123,97,255,0.05)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(123,97,255,0.14);font-size:0.95rem;line-height:1.8;color:#c9cede}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#c4b8ff}
+</style>
+</head>
+<body>
+<a href="https://cissy0802.github.io/" onmouseout="this.style.opacity=0.55" onmouseover="this.style.opacity=1" style="position:fixed;top:14px;left:14px;font-size:0.82rem;color:inherit;opacity:0.55;text-decoration:none;padding:6px 12px;border:1px solid currentColor;border-radius:20px;z-index:100;backdrop-filter:blur(6px);transition:opacity 0.2s">← Hub</a>
+<div class="lang-toggle">
+<a href="power-laws.html">中文</a>
+<a class="active" href="power-laws.en.html">EN</a>
+</div>
+<div class="container">
+<header>
+<div class="kicker">// Synthesis · Syn 12</div>
+<h1>Power Laws: One Straight Line, Three Claim Tickets of Different Value</h1>
+<div class="meta">BigCat · 2026-11 · Cross-site synthesis</div>
+</header>
+<div class="lede">Eight sites on this hub have drawn the same kind of chart: complexity science, the blog and paper deep-reads, AI/ML, investing, system design, mental models and meta-knowledge. Both axes are marked in steps of "times ten," and the data fall on a straight line. This essay is about why some of those uses really are the same thing, how a result proved in one field can be lifted straight into another, and how much that straight line actually guarantees.</div>
+
+<section class="sec">
+<h2>Three charts on the same kind of paper</h2>
+<p>A platform team budgeting a system migration pulls up forty similar past projects. The middle one came in roughly on budget and the average overrun is only a little higher, so the team budgets "the average plus ten percent." The system design site says this is where most projects start to blow up. Flyvbjerg, a scholar of large engineering projects, has assembled data on sixteen thousand of them: for IT projects, the mean overrun sits about 73 percentage points above the median, and roughly one project in six overruns by 200% on average.</p>
+<p>A venture fund backs a few dozen companies. In <i>Zero to One</i>, the investor Peter Thiel called it the biggest secret in venture capital: in a successful fund, the single best investment returns as much as all the others combined, or more. A study cited on the investing site looked at about 21,000 venture deals from 2004 to 2013. Around 65% never returned the money put in; only about 4% returned more than ten times.</p>
+<p>In 2020 researchers at OpenAI trained language models from tiny to very large and recorded how wrong each was, on average, when guessing the next word. The points made a straight downhill line that did not bend while the models grew ten-million-fold. They extended the line, worked out in advance what a much larger model would manage, and a year later there was GPT-3.</p>
+<p>All three charts sit on the same paper. Both axes go up in steps of "times ten," which is called a log-log plot. A relationship that comes out straight on such paper has a shared name, a power law: one quantity changes as a fixed power of another. Overruns, fund returns and model error share no physical substrate. Yet one line of reasoning tells you, for the first two, to stop trusting averages and how to size buffers, and for the third it says neither. Why does the same straight line work twice and then only halfway? What does it actually guarantee?</p>
+</section>
+
+<section class="sec">
+<h2>What the shape itself says</h2>
+<p>The complexity science site opens its power-law issue with a version that needs no formula: two batches of a hundred numbers with the same total. One batch is the bell-shaped normal distribution; most numbers crowd around the average, and the largest is only 1.6 times it. The other is a power law. Seventy-one of the hundred fall below the average, the middle value is less than half of it, the largest is twelve times it, and the top ten take 44% of the total.</p>
+<p>Stated properly: the share of things bigger than x is proportional to x to the power minus β, the tail index. The tail is the stretch of the distribution trailing off to the right, where the giants live; the smaller β, the heavier the tail. Three properties used later follow from this.</p>
+<div class="principle"><b>One: the mean and the variance may not exist.</b> The mean exists only if β is above 1; the variance, the number that measures how widely things swing, only if β is above 2. "Does not exist" means the integral diverges and the sample average converges to nothing at all. In the site's simulation a running average sat near 0.7 of the true value for twenty thousand draws until one draw lifted it to 2.9. Convert the Gutenberg-Richter law of seismology (each step up in magnitude makes quakes roughly ten times rarer) into energy and the tail index comes out near 2/3, so any "average energy per earthquake" you compute is really set by the cut-off that a finite Earth imposes.</div>
+<div class="principle"><b>Two: the odds of doubling are the same everywhere.</b> However big something already is, the chance it doubles again is 2 to the power minus β. That is all "scale-free" means: zoom in or out and the rule looks identical.</div>
+<div class="principle"><b>Three: already large is evidence of larger still.</b> If you know a quantity has passed x, its eventual value averages x times β/(β−1). With β = 1.16 the multiplier is 7.25: a book that has sold 100,000 copies should be expected to end near 725,000. The normal distribution runs the other way. Someone known to be over 1.90 m has an expected height of just 1.925 m. Regression to the mean belongs to that second world.</div>
+<p>The site separates their origins in one line. Add up many small factors and differences get ground down into a bell; multiply them, or let them infect one another, and differences get amplified into a heavy tail. Heavy-tailed is the broader family, meaning extreme events fade more slowly than exponentially. The power law is its cleanest member. The log-normal, what you get when many factors multiply so that the logarithm comes out bell-shaped, also belongs to the family, but its mean and variance always exist. That distinction will carry weight later.</p>
+<p>The networks issue adds a mechanism. In 1999 the physicists Barabási and Albert showed that a growing network whose newcomers prefer well-linked nodes grows a power law, with an exponent of 3 derived rather than fitted. The mental models and meta-knowledge sites both use this rich-get-richer account; meta-knowledge adds that a great deal of data claimed to follow a power law is in fact log-normal.</p>
+<div class="source"><b>Source ·</b> <a href="/complexity-science/power-laws-heavy-tails-topic19.html">Complexity Science Topic 19: Power Laws and Heavy Tails</a>　The side-by-side bar charts, the running-mean curve, and the fight over Zipf's law and the typing monkeys are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/meta-knowledge/complex-systems-day5.html">Meta-Knowledge Day 5: Complex Systems</a>　The sandpile model and self-organized criticality, the research showing that suppressing small fires buys bigger ones, and Pareto's and Zipf's original findings are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>Two trades that spend money: venture and project budgets</h2>
+<p>Venture investors and project managers both took something from this shape, but not the same piece. The investing site works from the third property. If a handful of winners decides the whole fund, the question to ask is not "will this one lose money?" but "if it works, can it be big enough to change the fund?" A safe deal capped at two or three times counts, here, as a failure. The same page states the limit straight after: the power law is the venture capitalist's friend and the individual's trap. Someone who backs three to five companies will very likely miss the one winner entirely. Hence twenty-plus bets, or, in public markets, simply buying the index.</p>
+<p>The system design site works from the first property. A mean 73 points above the median is the fingerprint of an average dragged up by its tail, so never commit to a sample mean for a quantity like that. Use quantiles instead: budget at P80, the figure that eight in ten comparable projects stay under; size contingency and kill lines from expected shortfall (often written CVaR), the average loss once you are past a threshold; and break a single all-in commitment into a series of gates. The page says outright that this is the same discipline as capacity planning that provisions for P99 latency, the time that 99% of requests beat, rather than the average.</p>
+<p>The complexity science issue on heavy-tailed risk joins the two. It works through a coin-flip bet: heads and your stake grows 50%, tails and it shrinks 40%, so each round has an expected gain of +5%. Run four thousand paths of sixty rounds and the average across paths ends at 38 times the stake, while the middle path is left with 4%. The expected value is an average across a crowd at one instant, what physicists call the ensemble average. You live one path, your money multiplies rather than adds, and what counts is the geometric mean: about −5.1% a round. An insurer that pools many independent risks really is the crowd. A person placing three to five bets is not. "The venture capitalist's friend, the individual's trap" is that calculation.</p>
+<div class="source"><b>Source ·</b> <a href="/investing/venture-startup-day18.html">Investing Day 18: Early-Stage and Startup Investing</a>　Angel data where 52% returned nothing, adverse selection, and whether the power law carries over to public markets are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/system-design/fat-tailed-risk-day53.html">System Design Day 53: Managing Project Risk by the Fat Tail</a>　Pseudo-code for reference-class forecasting and kill lines, and the CHAOS report's definitional trap, are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/complexity-science/fat-tails-risk-topic37.html">Complexity Science Topic 37: Risk in a Heavy-Tailed World</a>　The rule of three, why VaR ignores the worst 1%, the Kelly criterion and the origins of reinsurance are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>A power law that isn't a distribution</h2>
+<p>The AI chart is also a straight line on log-log paper, but it plots a different kind of thing. The power laws of the last two sections describe how sizes are spread across a pile of items: how many projects overrun by how much, how many deals return how many times. A scaling law describes a relationship between two quantities: a model's loss (how wrong it is, on average, when predicting the next token, a word or part of a word) falls with parameter count N as L(N) ≈ (N<sub>c</sub>/N)<sup>α</sup>. The paper deep-read lists three such laws, with exponents of about 0.076 for parameters, 0.095 for data and 0.050 for compute, each holding across six to seven orders of magnitude.</p>
+<p>Exponents that small mean each small step of progress costs a multiple of the input. The line's value is plain: fit on small models, extend to big ones, and a run costing tens of millions can be calculated before it is attempted.</p>
+<p>Both sites mark the soft spots. The AI/ML site notes that the real formula carries a constant that cannot be trained away, reflecting randomness in language itself, so the curve approaches that floor and never reaches zero. The paper deep-read notes that the 2022 Chinchilla paper by Hoffmann and colleagues at DeepMind found the original work had undervalued data: at the compute optimum, model size and data should grow roughly in step, about 20 tokens per parameter. The line survived; the optimum moved. Why the exponents take the values they do still has no accepted theory.</p>
+<p>In 2022 Wei and colleagues, AI researchers, catalogued "emergent abilities": tasks on which small models are close to guessing and then jump once a model passes some size. In 2023 Schaeffer and colleagues, also researchers in the field, countered that many such jumps are produced by the scoring. If credit is given only when all five steps are right, a per-step accuracy rising smoothly from 0.3 to 0.92 turns a task score of 0.2% into 66%. The AI/ML site's verdict: that scoring can reshape the curve is settled; whether some jumps survive every reasonable yardstick is still argued.</p>
+<div class="source"><b>Source ·</b> <a href="/ai-ml/scaling-laws-day14.html">AI/ML Day 14: Scaling Laws</a>　Code for the Chinchilla split, why Llama deliberately over-trains small models, and test-time compute as a new axis are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/cs-papers-deepread/scaling-laws-paper12.html">Paper Deep-Read 12: Scaling Laws</a>　The combined formula L(N,D), the "scale beats shape" experiments, and the comparisons with the power law of practice and Wright's law are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>The same receipt</h2>
+<p>The fund whose best deal outweighs the rest, the projects whose mean sits 73 points above the median, the complexity site's top ten taking 44%: all three measure one thing, how much of the total the very largest items account for. The heavy-tailed risk issue gives a test you can run in one line. Divide the largest item by the total, double the sample, and do it again. If the ratio clearly shrinks, you are in a thin-tailed world; if it refuses to budge, a heavy-tailed one. Among 120 people's heights the tallest is 1.1% of the total; for wealth or wildfire area the biggest single case can be 13%, and doubling the sample does not bring it down.</p>
+<p>The ratio holds because the mean does not converge, and the mean does not converge because the tail index sits near or below the 1-to-2 range. Every link in that chain is a theorem already proved in probability. "Don't ask whether it will lose," "don't budget on the average," "don't watch mean latency": each trade learned its rule the hard way, and in probability theory they are one corollary.</p>
+<p>The load-bearing evidence is a scheduling rule. In 1997 the computer scientists Harchol-Balter and Downey measured how long processes live on UNIX systems and found the distribution heavy-tailed. The scheduling intuition of the day was that a process that had been running a long time must be nearly done. The third property says the opposite: the longer a process has run, the longer it can be expected to keep running. So they migrated the oldest processes to idle machines, since only those were likely to live long enough to repay the cost of moving them. No analogy is involved. A conditional-expectation formula from a distribution became an executable rule, and it overturned what everyone in that field believed.</p>
+<p>It lands elsewhere too. The complexity site's advice for service latency is that a request that has already waited a long time has longer still to wait, so for reads that are safe to repeat, time out near P99 and send a fresh request. The heavy-tailed risk issue tells studios not to sell off a hit's upside early; mental models says to pour effort into the workflows already contributing most. All of it is "already large, so larger still."</p>
+<p>There is evidence from the other direction too. In August 2007 Viniar, Goldman Sachs's chief financial officer, explained a fund's losses in a single week by saying the firm was seeing 25-standard-deviation moves several days in a row. Under a normal distribution such an event would not happen once in the age of the universe. The heavy-tailed risk issue reads it plainly: what was refuted was the model, not the world.</p>
+<p>One shared feature crosses the line between distributions and functions. The scaling law approaches a floor it cannot go below; earthquake energy is cut off by the size of the Earth. Both lines are straight only within a window. Both exponents are also sensitive to setup: the networks issue says two analysts working on the same data can differ by 0.5 in the exponent, and Chinchilla changed the learning-rate settings and the optimal split moved. Whether the line exists is usually robust; what its slope is needs checking separately.</p>
+<div class="source"><b>Source ·</b> <a href="/complexity-science/power-laws-heavy-tails-topic19.html">Complexity Science Topic 19: Power Laws and Heavy Tails</a>　The COVID overdispersion parameter k ≈ 0.1 and why capitated payments punish hospitals that take the sickest patients are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>What the connection buys</h2>
+<p>When the mechanism travels with the word, it brings proved conclusions along, so no field has to relearn them the hard way. The sources show three gains.</p>
+<h3>Project management gets venture-style staging and the insurer's arithmetic</h3>
+<p>The system design site's P80 budgets, kill lines and staged commitments all rest on existing mathematics. Quantiles do not need the mean to converge. Staged commitment is, in the page's own words, a real option, a small payment for the right to continue or walk away, and it mirrors how venture investors fund in rounds tied to milestones. The heavy-tailed risk issue adds a criterion experience rarely reveals: diversification works only when tails are uncorrelated, since things that move independently on ordinary days move together in extremes. The system design page says the same: a shared platform or team can make several projects blow up at once.</p>
+<h3>Individual investors get a "don't copy the VCs" they can compute</h3>
+<p>The investing site's warning about three to five bets is experience. The heavy-tailed risk issue supplies the derivation: the ensemble average rises while the median path falls, and what separates them is whether you can pool. "Should I concentrate like a venture fund?" stops being a matter of style and becomes a question: am I one path this time, or the crowd? Twenty-plus bets, an index fund, a hard cap on any single exposure — each moves you toward the crowd. The mental models advice to concentrate on a few high-leverage bets finds its place too: it suits adding to the few that have already broken out, while beforehand you still spread bets and cap each downside.</p>
+<h3>Scaling laws get a ready-made health check</h3>
+<p>Much of the scepticism built up around distributional power laws applies directly to scaling laws. A line holds only within the observed window, and extrapolating past it is the most tempting and least reliable move. Exponents depend on fitting choices. A shape may be made by the ruler. The paper deep-read's "extrapolation cannot go on forever" and the AI/ML site's "the metric is a stance" each have a counterpart on the complexity science reference page, which already comes with tests attached.</p>
+<div class="source"><b>Source ·</b> <a href="/mental-models/mathematical-thinking-day17.html">Mental Models Day 17: Mathematical Thinking</a>　The law of large numbers and regression to the mean set against the power law, and the Airbnb and Stripe example from Y Combinator's portfolio, are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>Three claim tickets, different values</h2>
+<p>The more real the common ground, the more it matters what each withdrawal is backed by. Read together, the sources say that "power law" covers three claims of very different strength, and what you may take away depends on which claim you can back.</p>
+<svg font-family="-apple-system,'Helvetica Neue',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 440" width="100%" xmlns="http://www.w3.org/2000/svg">
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="360" y="24">Three tickets: the costlier the proof, the more you can claim</text>
+<g font-size="11" fill="#7a8298" font-family="'SF Mono',Menlo,monospace"><text x="34" y="52">Ticket</text><text x="164" y="52">Proof required</text><text x="414" y="52">What it lets you claim</text></g>
+<rect fill="rgba(0,212,255,0.06)" height="104" rx="8" stroke="rgba(0,212,255,0.45)" width="684" x="18" y="62"/>
+<rect fill="rgba(123,97,255,0.07)" height="104" rx="8" stroke="rgba(123,97,255,0.5)" width="684" x="18" y="178"/>
+<rect fill="rgba(255,110,196,0.06)" height="92" rx="8" stroke="rgba(255,110,196,0.5)" width="684" x="18" y="294"/>
+<line stroke="rgba(255,255,255,0.12)" x1="150" x2="150" y1="70" y2="378"/>
+<line stroke="rgba(255,255,255,0.12)" x1="400" x2="400" y1="70" y2="378"/>
+<g font-size="14" font-weight="700"><text fill="#7dd8f0" x="30" y="104">① Heavy tail</text><text fill="#c4b8ff" x="30" y="220">② Power law</text><text fill="#ff9ad6" x="30" y="334">③ Mechanism</text></g>
+<g font-size="10.5" fill="#8a92a8"><text x="30" y="124">cheapest proof</text><text x="30" y="240">costly proof</text><text x="30" y="354">costliest proof</text></g>
+<g font-size="11.5" fill="#c9cede">
+<text x="162" y="94">largest item ÷ total</text><text x="162" y="114">does not fall as the sample doubles</text>
+<text x="162" y="206">pick xmin; estimate β by max</text><text x="162" y="222">likelihood; goodness-of-fit with</text><text x="162" y="238">resampling; then beat the log-normal</text><text x="162" y="254">(it often can't)</text>
+<text x="162" y="324">another testable consequence</text><text x="162" y="340">beyond the shape, e.g. measure</text><text x="162" y="356">how new links get allocated</text>
+<text x="412" y="94">report median, quantiles, top-1% share,</text><text x="412" y="110">not the mean · outliers are the ledger</text><text x="412" y="126">many bets, each capped · budget at P80,</text><text x="412" y="142">provision at P99</text>
+<text x="412" y="206">mean exists only if β&gt;1, variance if β&gt;2</text><text x="412" y="226">odds of doubling are 2^−β everywhere</text><text x="412" y="246">past x, the eventual mean is x·β/(β−1)</text>
+<text x="412" y="324">where to intervene: allocation rule,</text><text x="412" y="340">cut-off, coupling</text><text x="412" y="356">the shape alone can't give you this</text>
+</g>
+<text fill="#a8b0c0" font-size="11.5" text-anchor="middle" x="360" y="414">Scaling laws aren't on this ladder: they are loss as a function of size, not a size distribution.</text>
+<text fill="#6a7080" font-size="10.5" text-anchor="middle" x="360" y="432">Only the part about the line carries over: the window has edges, extrapolation is riskiest, check the slope.</text>
+</svg>
+<p>The first ticket is "heavy-tailed," and its proof is cheap: the largest item's share of the total does not fall when the sample doubles. What it lets you claim is already a lot, as the first row above shows, and none of it cares whether the distribution is a power law.</p>
+<p>The second ticket is "power law," and its proof costs far more. The standard procedure set out in 2009 by the network scientist Clauset, the statistician Shalizi and the physicist Newman has four steps. Decide where the tail begins. Estimate the exponent by maximum likelihood, finding the parameter most likely to have produced the data, instead of drawing a line through a log-log plot. Run a goodness-of-fit test, which asks how far the data sit from the fitted distribution, with resampling to get a p-value. Then test it against rivals such as the log-normal, one by one. What this ticket lets you claim are the three theorems above.</p>
+<p>This ticket often bounces. The blog deep-read records that a 2005 paper in <i>Nature</i> claimed the gaps before Darwin and Einstein answered their letters followed a power law; Shalizi, citing a reanalysis by others, pointed out that a log-normal fitted the same data like a textbook illustration. Two years later the three authors reran 24 datasets that had been claimed as power laws. The log-normal was almost always competitive and often better, and in half of them adding an exponential cut-off clearly improved the fit. The networks issue carries it forward: in 2019 the researchers Broido and Clauset applied the same tests to 927 real networks and only 4% made the strongest tier of evidence. The same year, Voitalov and colleagues replied that the definition was too strict, and that under a definition constraining only the tail, scale-free networks are not rare at all. Almost nobody denies the tails are heavy. The argument is over what "power law" should mean and where to set the bar.</p>
+<svg font-family="-apple-system,'Helvetica Neue',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 390" width="100%" xmlns="http://www.w3.org/2000/svg">
+<text fill="#fff" font-size="14" font-weight="700" text-anchor="middle" x="370" y="24">Three curves on the same log-log paper</text>
+<rect fill="rgba(0,212,255,0.06)" height="280" width="290" x="80" y="50"/>
+<g stroke="rgba(255,255,255,0.08)"><line x1="80" x2="660" y1="106" y2="106"/><line x1="80" x2="660" y1="162" y2="162"/><line x1="80" x2="660" y1="218" y2="218"/><line x1="80" x2="660" y1="274" y2="274"/><line x1="196" x2="196" y1="50" y2="330"/><line x1="312" x2="312" y1="50" y2="330"/><line x1="428" x2="428" y1="50" y2="330"/><line x1="544" x2="544" y1="50" y2="330"/></g>
+<line stroke="#6a7080" stroke-width="1.2" x1="80" x2="660" y1="330" y2="330"/>
+<line stroke="#6a7080" stroke-width="1.2" x1="80" x2="80" y1="50" y2="330"/>
+<g fill="#8a92a8" font-size="11" text-anchor="middle"><text x="80" y="346">1</text><text x="196" y="346">10</text><text x="312" y="346">100</text><text x="428" y="346">1000</text><text x="544" y="346">10⁴</text><text x="660" y="346">10⁵</text></g>
+<g fill="#8a92a8" font-size="11" text-anchor="end"><text x="72" y="54">1</text><text x="72" y="110">0.1</text><text x="72" y="166">0.01</text><text x="72" y="222">10⁻³</text><text x="72" y="278">10⁻⁴</text><text x="72" y="334">10⁻⁵</text></g>
+<text fill="#a8b0c0" font-size="12" text-anchor="middle" x="370" y="370">Size (each step ×10)</text>
+<text fill="#a8b0c0" font-size="12" text-anchor="middle" transform="rotate(-90 24 190)" x="24" y="190">Share larger than this size</text>
+<path d="M80.0,50.0 L84.6,51.9 L89.3,54.2 L93.9,57.0 L98.6,60.3 L103.2,64.2 L107.8,68.9 L112.5,74.5 L117.1,81.3 L121.8,89.5 L126.4,99.5 L131.0,111.6 L135.7,126.3 L140.3,144.2 L145.0,165.9 L149.6,192.3 L154.2,224.5 L158.9,263.7 L163.5,311.3 L164.8,330" fill="none" stroke="#a8b0c0" stroke-dasharray="2 3" stroke-width="2"/>
+<path d="M80.0,50.0 L91.6,55.1 L103.2,60.3 L114.8,65.6 L126.4,70.9 L138.0,76.2 L149.6,81.7 L161.2,87.1 L172.8,92.6 L184.4,98.2 L196.0,103.8 L207.6,109.5 L219.2,115.3 L230.8,121.0 L242.4,126.9 L254.0,132.8 L265.6,138.7 L277.2,144.7 L288.8,150.8 L300.4,156.9 L312.0,163.1 L323.6,169.3 L335.2,175.6 L346.8,181.9 L358.4,188.3 L370.0,194.7 L381.6,201.2 L393.2,207.7 L404.8,214.3 L416.4,221.0 L428.0,227.7 L439.6,234.5 L451.2,241.3 L462.8,248.2 L474.4,255.1 L486.0,262.1 L497.6,269.1 L509.2,276.2 L520.8,283.4 L532.4,290.6 L544.0,297.8 L555.6,305.1 L567.2,312.5 L578.8,319.9 L590.4,327.4" fill="none" stroke="#ff6ec4" stroke-dasharray="7 4" stroke-width="2"/>
+<path d="M80,50 L660,330" fill="none" stroke="#00d4ff" stroke-width="2"/>
+<g font-size="11.5"><line stroke="#00d4ff" stroke-width="2" x1="452" x2="482" y1="66" y2="66"/><text fill="#c9cede" x="490" y="70">Power law: a straight line</text>
+<line stroke="#ff6ec4" stroke-dasharray="7 4" stroke-width="2" x1="452" x2="482" y1="88" y2="88"/><text fill="#c9cede" x="490" y="92">Log-normal: bends slowly</text>
+<line stroke="#a8b0c0" stroke-dasharray="2 3" stroke-width="2" x1="452" x2="482" y1="110" y2="110"/><text fill="#c9cede" x="490" y="114">Normal: gone within a step</text></g>
+<text fill="#7dd8f0" font-size="12" text-anchor="middle" x="255" y="290">First two and a half decades:</text>
+<text fill="#7dd8f0" font-size="12" text-anchor="middle" x="255" y="308">the two lines overlap</text>
+<text fill="#ff9ad6" font-size="12" text-anchor="middle" x="530" y="164">Only out here do they part,</text>
+<text fill="#ff9ad6" font-size="12" text-anchor="middle" x="530" y="182">where samples are scarcest</text>
+</svg>
+<p>The log-normal bends gently all the way across, but over the first two or three orders of magnitude by less than the sampling noise. Telling them apart, the reference page says, takes one or two more orders of magnitude of data, in the tail where data are scarcest.</p>
+<p>The third ticket is "mechanism," and its proof is the costliest. Working back from shape to mechanism means inverting a many-to-one map: rich-get-richer growth, random proportional growth and critical connectivity can all produce the same line. To say which one is running you need some testable consequence beyond the shape, such as measuring directly how new links are allocated. It has a knife edge too: per a calculation cited in the networks issue, only strictly proportional allocation of new links yields a power law. Scaling laws do not hold this ticket yet. The AI/ML site sets them beside Kleiber's law in biology, under which metabolic rate rises with the 3/4 power of body mass: in 1997 that exponent was derived from a fractal model of blood vessels, whereas the scaling-law exponents are still only curves. Shalizi has a line that fits here: if a model's only testable prediction is the shape of the tail, it doesn't sound like a good model.</p>
+<p>To test a claim about a power law, five checks can be ticked off one by one:</p>
+<div class="principle"><b>1. Which ticket is the claim backed by?</b> "Heavy-tailed," "power law" and "mechanism" each need the proof in their own row of the chart above, and the conclusion can go no further than the proof.</div>
+<div class="principle"><b>2. Does the conclusion care about the exact shape of the tail?</b> On his blog, alongside the methods paper, Shalizi left advice that few polemicists write down: ask yourself whether you really care. Decisions built on medians, quantiles, expected shortfall, portfolios and stop-losses come out the same under a log-normal as under a power law, and the first ticket is enough. Only when a conclusion rests on "the mean doesn't exist," on the value of β, or on exactly how common the giants are, must you cash the second ticket, and say where the cut-off lies.</div>
+<div class="principle"><b>3. Which convention is the exponent in?</b> The system design site says the mean diverges for "α ≤ 1"; the meta-knowledge site says the mean diverges when the exponent is "below 2." Both are right. The first α is the exponent of the share larger than x, the second the exponent of the probability density, and the two differ by exactly 1. The complexity science site warns about this explicitly: before trusting a number, check which convention the author uses, or you will be off by a whole step.</div>
+<div class="principle"><b>4. Is it a size distribution, or a function between two quantities?</b> A scaling law is the latter. A loss is a single definite number, a sample mean that won't converge never comes into it, and not one of the second ticket's theorems applies. What carries over is only what concerns the line itself: the window has edges, extrapolation is the riskiest move, and the slope needs separate checking.</div>
+<div class="principle"><b>5. Does it survive a different ruler?</b> Histograms with equal-width bins manufacture a row of junk points in the tail. For traceroute, which maps a network by tracing paths outward from a few sources, it was shown in 2005 that even if every node underneath has the same number of links, the measured distribution comes out as a power law. All-or-nothing scoring turns smooth progress into a sudden leap. The networks issue's criterion: switch the sampling method and see whether the structure is still there.</div>
+<p>These checks are not for catching anyone out. The investing site only draws on the first ticket — make the portfolio big, avoid capped safe bets — and both hold under a log-normal, so the borrowing is clean. The research cited on the system design site fits IT overruns with a power law, yet everything the page recommends rests on quantiles and tail exposure; if those data were one day judged log-normal, neither the P80 budget nor the kill line would need to change. Trouble comes from holding only the first ticket and trying to collect what the second or third backs: going from "it looks straight" to "the mean doesn't exist," or to "rich-get-richer is at work here."</p>
+<div class="source"><b>Source ·</b> <a href="/complexity-science/ref-power-law.html">Complexity Science Reference: Identifying and Misidentifying Power Laws</a>　Which loophole each step closes, and why power laws seemed to be everywhere around 2000, are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/blog-deepread/three-toed-sloth-blog8.html">Blog Deep-Read 08: Cosma Shalizi · Three-Toed Sloth</a>　The simulation building a "g factor" from 2,766 unrelated abilities, and why social contagion cannot be identified, are on the source page.</div>
+<div class="source"><b>Source ·</b> <a href="/complexity-science/scale-free-preferential-attachment-topic22.html">Complexity Science Topic 22: Scale-Free Networks and Preferential Attachment</a>　The chart grading 927 networks, the sketch of traceroute manufacturing a power law, and the square-root formula for early-arrival advantage are on the source page.</div>
+</section>
+
+<section class="sec">
+<h2>Three grades of use</h2>
+<p>What can be counted, use as measurement: the largest item's share and how it moves with sample size; medians, quantiles, expected shortfall; exponents reported with cut-off, sample size and confidence interval; scaling-law fits inside the observed window. These can set budgets, capacity and position sizes.</p>
+<p>Where the mechanism can be spelled out, use it as a model: growth plus strictly proportional preferential attachment, multiplication producing a log-normal, the distinction between path and ensemble, the scaling-law formula with its floor. Check first that another consequence of the mechanism has been measured.</p>
+<p>Where neither holds, admit it is rhetoric. "Power laws are everywhere." "The 80/20 rule," which the complexity site works out is just what β ≈ 1.16 happens to give, so a different β gives 90/10 or anything else. "Real networks are all scale-free." The business "long tail," which Chris Anderson, who coined the phrase, used to mean that many niches add up to rival the hits; the meta-knowledge site cites the scholar Anita Elberse's data in <i>Blockbusters</i> showing that the head is in fact getting more concentrated. And the after-the-fact "it was a black swan." The heavy-tailed risk issue asks that an honest heavy-tail claim say beforehand how big, roughly how often, and what structure will absorb it; otherwise "it was a heavy tail" is just a more dignified name for a failure.</p>
+</section>
+
+<section class="sec">
+<h2>Ten takeaways</h2>
+<ol class="takeaways">
+<li>A power law means the share of items larger than x is proportional to x to the minus β, a straight line on log-log paper.</li>
+<li>With tail index β, a power law's mean exists only above 1 and its variance only above 2; past x, the eventual value averages x·β/(β−1).</li>
+<li>A venture fund's best deal outweighing the rest and IT projects' mean overrun sitting 73 points above the median measure the same largest-item share of the total.</li>
+<li>If the largest item divided by the total does not fall when the sample doubles, the data are heavy-tailed; this one-line test needs no fitted distribution.</li>
+<li>Harchol-Balter and Downey found process lifetimes heavy-tailed and migrated the oldest processes, turning a conditional-expectation formula into a scheduling rule.</li>
+<li>In a positive-expectation multiplicative bet the ensemble average rises while the median path falls, so venture funds can harvest a power law and three-bet individuals cannot.</li>
+<li>Scaling laws are power laws of loss as a function of model size, not size distributions, so the theorems about whether a mean exists do not apply.</li>
+<li>Under "power law" sit three claims: heavy tails need the largest-share test, power laws need Clauset's four steps and a win over the log-normal, mechanisms need evidence beyond shape.</li>
+<li>Retesting 24 datasets claimed as power laws found the log-normal almost always competitive, and only 4% of 927 real networks reached the strongest evidence tier.</li>
+<li>Decisions built on medians, quantiles and stop-losses don't care whether tails are power-law or log-normal; equal-width histograms, traceroute and all-or-nothing scoring can all manufacture a shape.</li>
+</ol>
+</section>
+
+<footer>
+<a href="/index.en.html">← BigCat's Learning Hub</a>
+</footer>
+</div>
+<script defer="" src="https://hub.cissychen.com/comments.js"></script>
+<script defer="" src="https://hub.cissychen.com/search.js"></script>
+<script defer="" src="https://hub.cissychen.com/index-button.js"></script>
+<script defer="" src="https://hub.cissychen.com/i18n-tts.js"></script>
+</body></html>

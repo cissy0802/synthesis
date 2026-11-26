@@ -421,6 +421,41 @@
         "疼痛再加工疗法",
         "正念减压"
       ]
+    },
+    {
+      "id": "syn-12",
+      "slug": "power-laws",
+      "title_zh": "幂律：一条直线，三张面额不同的提货单",
+      "title_en": "Power Laws: One Straight Line, Three Claim Tickets of Different Value",
+      "genre": "A",
+      "published": "2026-11",
+      "pages": {
+        "zh": "/synthesis/power-laws.html",
+        "en": "/synthesis/power-laws.en.html"
+      },
+      "sources": [
+        "/ai-ml/scaling-laws-day14.html",
+        "/blog-deepread/three-toed-sloth-blog8.html",
+        "/complexity-science/fat-tails-risk-topic37.html",
+        "/complexity-science/power-laws-heavy-tails-topic19.html",
+        "/complexity-science/ref-power-law.html",
+        "/complexity-science/scale-free-preferential-attachment-topic22.html",
+        "/cs-papers-deepread/scaling-laws-paper12.html",
+        "/investing/venture-startup-day18.html",
+        "/mental-models/mathematical-thinking-day17.html",
+        "/meta-knowledge/complex-systems-day5.html",
+        "/system-design/fat-tailed-risk-day53.html"
+      ],
+      "keywords": [
+        "幂律",
+        "长尾",
+        "重尾",
+        "对数正态",
+        "尾指数",
+        "规模定律",
+        "条件期望",
+        "Clauset 检验"
+      ]
     }
   ]
 }

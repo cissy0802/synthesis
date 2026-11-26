@@ -185,12 +185,22 @@ Hub 层的长文路线图。**这条线的目的是把存量变成网络,而不�
 - 未用上的备选源：`health-longevity/joints-day19`、`injury-rehab-day47`、`palliative-care-day44`（癌痛与三阶梯）、`traditional-medicine-day45` · `psychology/self-compassion-day6`、`psychotherapy-day27` · `philosophy/awakening-liberation-day21` · `deep-reading/power-of-now-read982`、`when-things-fall-apart-read983`（施受法）、`wisdom-of-life-read928` · `neuroscience/ref-cingulate`、`neuroplasticity-rehab-topic30` · `book-recommendations/modern-buddhism-book14`
 - 反模仿：Syn 10「一项反直觉试验切入 + 五个领域各一节 + 九节不编号 + 时间带与分工表 SVG + 五问」。本篇从**两个方向相反的病例**（没受伤的人疼得要打针、重伤的士兵不要止痛药）加一部佛经切入；**八节不编号**，领域不按站平铺，而按「痛 / 苦」两个对象各一节，心理学并进共通点那节当作「已经接上的证据」；边界改为**四问**；SVG 一张，本线第一次用**「链条 + 划线对照」**形态（上段五格因果链加一条反馈环、上方一个「乐受」旁路，下段三行横条标出《箭经》、疼痛科学、赖特与叔本华各把「给定 / 可改」的线划在链条哪一格）。
 
+### Syn 12. 幂律：一条直线，三张面额不同的提货单 〔A〕 ✅ 2026-11
+- 页面：`power-laws.html` × zh/en · <https://hub.cissychen.com/synthesis/power-laws.html>
+- 共通点：风投「最好一笔抵过其余全部」、IT 项目「均值比中位数高 73 个百分点」、复杂性科学站「前十名拿走 44%」算的是**同一个量**：最大项占总和的比例，样本翻倍不降（厚尾检验）。背后是一串已证完的定理：尾指数 β>1 均值才存在、β>2 方差才存在；翻倍概率处处 2^−β；已知超过 x 时最终平均 x·β/(β−1)（「已经很大，就还会更大」，与均值回归相反）。三个行当吃亏攒下的行规（别问会不会亏 / 别用平均立预算 / 别看平均延迟），在概率论里是同一个推论。
+- 承重证据：**Harchol-Balter & Downey 1997**：UNIX 进程寿命重尾，推翻「跑久了快结束」的调度直觉，改为把活得最久的进程迁到空闲机器——一条条件期望公式原样变成一行可执行规则。旁证：P99 超时重发、押中别卖上行；反面是 Viniar「连续几天 25 个标准差」——被证伪的是模型。
+- 互联换来了什么：① **项目管理**拿到风投分轮注资（实物期权）与保险公司的账（分位数不依赖均值收敛、分散只在尾部不相关时成立）；② **个人投资者**拿到可算的「别学风投」：系综平均 vs 路径（+5% 期望的乘法赌局，路径中位数剩 4%），问题变成「我这次是路径还是系综」；思维模型站的「集中押注」归位为事后加码；③ **规模定律**拿到现成体检表：窗口有边、外推最险、指数依赖设置、形状可能是尺子造的。
+- 边界判据（三张提货单 + 五问）：单子 ① 重尾（凭证：最大项占比不降）→ 分位数、CVaR、多下注封顶；② 幂律（凭证：Clauset 四步且赢过对数正态，常兑不出：24 数据集对数正态几乎总有竞争力，927 网络仅 4% 进最强级）→ 矩存在性、2^−β、x·β/(β−1)；③ 机制（凭证：形状之外的可检验后果；线性优先连接是刀锋条件）→ 干预点。五问：① 凭哪张单子 ② 结论在乎尾巴确切形状吗（Shalizi「问问自己是不是真的在乎」）③ 指数用哪套记法（CCDF 的 α vs 密度的 α 差 1：系统设计站「α≤1 均值发散」与元知识站「小于 2 均值发散」都对）④ 是大小分布还是两个量之间的函数（规模定律是后者，矩定理一条用不上）⑤ 换一把尺子还在吗（等宽直方图、traceroute、全对才给分）。
+- **边界服务于共通点，不是挑错**：投资站只用到第一张单子，在对数正态下照样成立；系统设计站引的研究把 IT 超支拟合成幂律，但整页做法只依赖分位数与尾部敞口，判成对数正态也一条不用改。出事的是拿第一张单子提第二、三张的货。
+- 分档：**能算数的当测量**（最大项占比及其随样本的变化、中位数 / 分位数 / 期望短缺、报出 xmin 与置信区间的指数、窗口内的规模定律拟合）；**机制说得清的当模型**（增长 + 严格线性优先连接、相乘出对数正态、路径 vs 系综、带底的规模定律）；**都不是的承认是修辞**（「幂律无处不在」、80/20 法则、「真实网络都是无标度的」、商业「长尾」、事后「黑天鹅」）。
+- 源页：11 篇 / 8 站 —— `complexity-science/power-laws-heavy-tails-topic19`（主锚：两组百数对照、矩存在性、跑动均值、古登堡-里希特、无标度与条件期望、Harchol-Balter、四条边界、α/β 换算）、`ref-power-law`（Clauset 四步、两三个数量级分不开、多对一映射）、`fat-tails-risk-topic37`（最大项占比检验、Viniar、+5% 乘法赌局、系综 vs 路径、可汇集的保险公司）、`scale-free-preferential-attachment-topic22`（BA 指数 3、Broido & Clauset 927 网络、Voitalov 反驳、traceroute 采样偏差、线性核刀锋、指数差 0.5） · `blog-deepread/three-toed-sloth-blog8`（Barabási 2005 回信间隔、24 数据集、「问问自己是不是真的在乎」、尾巴形状是唯一预测的模型不像好模型） · `ai-ml/scaling-laws-day14`（不可降 loss、Chinchilla、涌现与 Mirage、克莱伯定律对照） · `cs-papers-deepread/scaling-laws-paper12`（三条指数、外推不能无限、指数无理论） · `investing/venture-startup-day18`（Thiel、Correlation Ventures 2.1 万笔、个人的陷阱、20+ 笔） · `system-design/fat-tailed-risk-day53`（Flyvbjerg 73pp / 六分之一 200%、P80 / CVaR / 止损线 / 分阶段、与 P99 同源、CCDF 记法的 α） · `mental-models/mathematical-thinking-day17`（集中押注、YC 组合） · `meta-knowledge/complex-systems-day5`（密度记法的 α、Newman 提醒对数正态、Elberse 驳长尾）
+- 与原路线图的偏差：原条目未列 `complexity-science`，实读后它（4 篇）是全篇主锚；另补 `blog-deepread`（Shalizi）与 `system-design`。原条目的 `mathematics` 实读后只有 `fractals-day17` 一段顺带提及，未用。钩子「对数正态误判会毁掉风险模型」实读后**只对一半**：依赖分位数和尾部敞口的风险做法在对数正态下不受影响，真正受影响的是依赖矩存在性和 β 值的结论——收进五问第二问。
+- 未用上的备选源：`mathematics/fractals-day17`（分形维数与幂律、无标度的唯一性） · `complexity-science/self-organized-criticality-topic18`、`modeling-traps-topic42`、`scale-invariance-fractals-topic32` · `deep-reading/black-swan-read26b`、`antifragile-read26` · `investing/antifragile-day25` · `mental-models/taleb-advanced-day44`、`risk-probability-day07` · `deep-research/scaling-wall-deep` · `physics/phase-transitions-criticality-day33`（留给 Syn 16）
+- 反模仿：Syn 11「两个病例切入 + 痛 / 苦两节 + 八节不编号 + 链条与划线 SVG + 四问」。本篇从**三张画在同一种纸上的图**（项目预算、风投基金、GPT-3 的外推）切入；**八节不编号**，后半段围绕「三张提货单」组织；SVG 两张，本线第一次用**双对数坐标图**（幂律直线、对数正态弯线、正态陡降三线同框，标出两三个数量级内分不开的区域）和**三行货架表**（单子 / 凭证 / 能提的货）；边界改为**五问**。
+
 ## 第一梯队(材料厚 + 钩子锋利)
 
 ## 第二梯队(成立,材料够)
-
-- **Syn 12: 幂律与长尾** 〔A〕— 断裂:大量被声称的「幂律」其实是对数正态,**误判会毁掉风险模型**。
-  源:`mental-models`(6 页) · `ai-ml`(scaling law) · `investing`(尾部风险) · `cs-papers-deepread` · `mathematics` · `meta-knowledge`
 
 - **Syn 13: 叙事** 〔B〕— 同一个工具:被用来写作、被用来构建自我、被用来给公司定价。
   源:`writing`(22 页,技艺) · `book-recommendations`(16 页) · `investing`(故事驱动估值 9 页) · `psychology`(叙事身份) · `biographies` · `art-aesthetics`
