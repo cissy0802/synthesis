@@ -456,6 +456,41 @@
         "条件期望",
         "Clauset 检验"
       ]
+    },
+    {
+      "id": "syn-13",
+      "slug": "narrative",
+      "title_zh": "叙事：同一个「正因如此」，三本要对的账",
+      "title_en": "Narrative: One “Because of That,” Three Ledgers to Settle",
+      "genre": "B",
+      "published": "2026-12",
+      "pages": {
+        "zh": "/synthesis/narrative.html",
+        "en": "/synthesis/narrative.en.html"
+      },
+      "sources": [
+        "/art-aesthetics/how-to-read-fiction-day32.html",
+        "/biographies/schultz-day24.html",
+        "/book-recommendations/big-history-critique-book3.html",
+        "/book-recommendations/consciousness-approaches-book36.html",
+        "/investing/damodaran-day6.html",
+        "/investing/narrative-day50.html",
+        "/psychology/aging-meaning-day26.html",
+        "/psychology/memory-reconstruction-day44.html",
+        "/psychology/self-psychology-day50.html",
+        "/writing/memoir-day37.html",
+        "/writing/story-masters-day4.html"
+      ],
+      "keywords": [
+        "叙事",
+        "故事",
+        "叙事身份",
+        "叙事谬误",
+        "叙事经济学",
+        "救赎序列",
+        "故事脊柱",
+        "证伪条件"
+      ]
     }
   ]
 }
