@@ -491,6 +491,43 @@
         "故事脊柱",
         "证伪条件"
       ]
+    },
+    {
+      "id": "syn-14",
+      "slug": "immunity",
+      "title_zh": "免疫：一针弱化的攻击，和一副不问对错的抗体",
+      "title_en": "Immunity: A Weakened Attack, and Antibodies That Don’t Ask Who’s Right",
+      "genre": "A",
+      "published": "2026-12",
+      "pages": {
+        "zh": "/synthesis/immunity.html",
+        "en": "/synthesis/immunity.en.html"
+      },
+      "sources": [
+        "/complexity-science/percolation-topic17.html",
+        "/deep-reading/influence-read947.html",
+        "/deep-reading/neurotribes-read942.html",
+        "/deep-reading/poor-economics-read937.html",
+        "/deep-reading/think-again-read918.html",
+        "/health-longevity/immunity-day20.html",
+        "/meta-knowledge/epidemiology-day36.html",
+        "/meta-knowledge/immunology-day35.html",
+        "/meta-knowledge/public-health-day44.html",
+        "/nobel-prizes/medicine-2025-immune-tolerance-prize7.html",
+        "/psychology/conspiracy-belief-day42.html",
+        "/psychology/persuasion-day43.html",
+        "/sales/objection-handling-day20.html"
+      ],
+      "keywords": [
+        "免疫",
+        "接种",
+        "心理接种",
+        "预先揭穿",
+        "群体免疫",
+        "佐剂",
+        "调节性T细胞",
+        "自身免疫"
+      ]
     }
   ]
 }
