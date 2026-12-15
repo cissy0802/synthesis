@@ -237,12 +237,23 @@ Hub 层的长文路线图。**这条线的目的是把存量变成网络,而不�
   源:`physics` · `history` · `system-design` · `health-longevity` · `mental-models`(tipping point)
 
 - **Syn 17: 拓扑** 〔A〕— 亮点:`neuroscience` 的**视网膜拓扑映射(retinotopy)是拓扑的字面实现**——大脑真的在跑连续映射;而 `system-design` 的「网络拓扑」是完美的断裂案例:词旅行了,「连续形变下的不变量」那套推理一点没跟过来。
-  源:`mathematics/topology-day9`(26)、`graph-theory-day8` · `meta-knowledge/topology-day62`(48) · `mental-models/mathematical-structures-day67` · `neuroscience/ref-visual-pathway` · `system-design/cdn-edge-day28`
-  **等材料**:physics 的拓扑物态(2016 诺奖那条线)尚未写,最硬的一条腿现在缺席。建议 physics TOPICS 补一行后再动笔
+  源:`mathematics/topology-day9`(26)、`graph-theory-day8` · `physics/condensed-matter-wonders-day34`（拓扑物态与 2016 诺奖线） · `meta-knowledge/topology-day62`(48) · `mental-models/mathematical-structures-day67` · `neuroscience/ref-visual-pathway` · `system-design/cdn-edge-day28`
+  **依赖已解除（2026-12 复核）**：`physics/condensed-matter-wonders-day34` 已包含完整「精确到十亿分之一 Topological Phases」一节（覆盖 2016 诺奖线），可直接排入写作，无需再等。
   **顺带发现**:`mathematics/topology-day9` 与 `meta-knowledge/topology-day62` 角度高度重合(都是「拓扑直觉科普」)——cross-ref-sync 只防 ai-ml↔super-individual,没人防这一对
 
 - **Syn 18: 自由意志** 〔B〕— 甜区但材料偏薄(6 站/9 页)。与 Syn 4 有重叠(`philosophy/free-will-day3` 两边都用),写时需明确分工:Syn 4 问「谁在做决定」,本篇问「这个决定是不是自由的」。
   源:`physics`(决定论) · `philosophy/free-will-day3` · `neuroscience` · `deep-reading` · `super-individual`
+
+## 第一梯队续单（2026-12 全站缺口审计 P0 补入）
+
+- **Syn 19: 指标与代理扭曲：「尺子为什么会自己长歪」** 〔A/C〕— 物理计量里尺子不因被注视而变形；一旦把代理指标交给带优化压力的主体（KPI 下的员工、奖励模型下的 RL 智能体、榜单下的模型厂商、国家可读性下的民众），代理与目标的统计相关性必然在优化极限处崩塌——古德哈特定律、坎贝尔定律、AI Reward Hacking 与《国家的视角》可读性悲剧底下是同一套「代理偏移」机制。边界：何时指标仍可守住（独立留出集 / 多维互限 / 低赌注诊断 vs 高赌注奖惩），何时一用即坏。
+  源:`mental-models/metric-traps-day50`（主锚） · `ai-ml/alignment-failures-day47`、`llm-as-judge-day54` · `leadership/data-driven-management-day50`、`ai-budget-day71` · `super-individual/real-world-eval-day29` · `deep-reading/seeing-like-a-state-read1003`、`alignment-problem-read991` · `meta-knowledge/metrology-standards-day56`、`ask-the-ruler-day70`
+
+- **Syn 20: 信号、噪声与低底率告警** 〔A/C〕— 跨工程、安全与物理的双重面孔：① 在代码审查、线上告警、安全裁判与筛查里，极低真实底率下哪怕 1% 误报率也会按贝叶斯公式把真信号彻底淹没（所有行当在同一条 ROC 曲线上权衡假阳性与漏报）；② 而在物理随机共振与扩散生成模型（DDPM / 扩散语言模型）里，噪声不是敌人，而是越过阈值与生成结构的燃料。边界：何时该降噪、何时该换信号/调阈值、何时噪声本身是功能组件。
+  源:`system-design/code-review-signal-detection-day50`（主锚）、`low-base-rate-alerting-day51` · `deep-research/release-detection-deep`、`machine-oracles-deep` · `ai-ml/generative-models-day20`、`diffusion-lm-day57` · `complexity-science/noise-fluctuations-topic12` · `cs-papers-deepread/ddpm-paper28`、`mathematical-theory-of-communication-paper36` · `super-individual/code-review-skills-skill3`、`safety-skills-roundup-skill29`
+
+- **Syn 21: 反馈、时滞与失控振荡** 〔A/C〕— 主动锁窄为 5–6 条腿避免写散。控制论定理：旨在维稳的「负反馈」，只要回路里的时滞（time lag）超过半个周期，数学上就会翻转为推向崩溃的「正反馈振荡」。同一套「增益 × 延迟」失稳机制贯通分布式重试风暴与级联失效、资本周期（扩产时滞）、气候反照率反馈与身体/神经内稳态。与 Syn 16（静态序参量越过临界阈值）明确区隔：本篇专讲闭环时间延迟与阻尼。
+  源:`complexity-science/feedback-loops-topic6`（主锚）、`limits-to-growth-topic35` · `mental-models/cybernetics-feedback-day59` · `investing/soros-reflexivity-day33`、`capital-cycle-day58` · `system-design/chaos-engineering-day44` · `chapter-deepread/sre-ch22-addressing-cascading-failures-book34` · `meta-knowledge/climate-dynamics-day34` · `neuroscience/ref-body-budget`
 
 ---
 
