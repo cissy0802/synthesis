@@ -26,10 +26,11 @@ BigCat's Learning Hub 的合成长文站 —— **把存量变成网络,而不�
 | Syn 12 | [幂律：一条直线，三张面额不同的提货单](power-laws.html) · [EN](power-laws.en.html) | A | 11 篇 / 8 站 |
 | Syn 13 | [叙事：同一个「正因如此」，三本要对的账](narrative.html) · [EN](narrative.en.html) | B | 11 篇 / 6 站 |
 | Syn 14 | [免疫：一针弱化的攻击，和一副不问对错的抗体](immunity.html) · [EN](immunity.en.html) | A | 13 篇 / 7 站 |
+| Syn 15 | [情绪：同一阵鸡皮疙瘩，和一张换不平账的标签](emotion.html) · [EN](emotion.en.html) | B | 15 篇 / 7 站 |
 
 ## 仓库结构
 
-- `TOPICS.md` —— 路线图与写作约定(已发布 Syn 1–14、待写 Syn 15–21、选题硬门槛、三种体裁)。**人类维护,routine 只读**
+- `TOPICS.md` —— 路线图与写作约定(已发布 Syn 1–15、待写 Syn 16–21、选题硬门槛、三种体裁)。**人类维护,routine 只读**
 - `index.html` / `index.en.html` —— 双语落地页,新文章必须登记进去,否则成孤儿页
 - `{slug}.html` / `{slug}.en.html` —— 文章本体,手写双语,无自动同步机制
 - `synthesis-map.json` —— 每篇引用的源页路径登记表,供日后的反向链接注入使用

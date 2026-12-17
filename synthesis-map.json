@@ -528,6 +528,47 @@
         "调节性T细胞",
         "自身免疫"
       ]
+    },
+    {
+      "id": "syn-15",
+      "slug": "emotion",
+      "title_zh": "情绪：同一阵鸡皮疙瘩，和一张换不平账的标签",
+      "title_en": "Emotion: The Same Goosebumps, and a Label That Can’t Settle the Bill",
+      "genre": "B",
+      "published": "2026-12",
+      "pages": {
+        "zh": "/synthesis/emotion.html",
+        "en": "/synthesis/emotion.en.html"
+      },
+      "sources": [
+        "/art-aesthetics/how-music-moves-us-day4.html",
+        "/art-aesthetics/philosophy-of-beauty-day28.html",
+        "/deep-reading/path-of-beauty-read148.html",
+        "/history/emotions-history-day53.html",
+        "/leadership/authenticity-day35.html",
+        "/leadership/sustainability-day46.html",
+        "/neuroscience/emotion-construction-topic8.html",
+        "/neuroscience/ref-body-budget.html",
+        "/parenting/anger-aggression-day51.html",
+        "/parenting/emotion-day1.html",
+        "/psychology/animal-comparative-day53.html",
+        "/psychology/awe-transcendence-day34.html",
+        "/psychology/emotion-regulation-day51.html",
+        "/psychology/emotional-granularity-day9.html",
+        "/psychology/music-emotion-day55.html"
+      ],
+      "keywords": [
+        "情绪",
+        "建构情绪论",
+        "基本情绪",
+        "核心情感",
+        "情绪粒度",
+        "情绪命名",
+        "身体预算",
+        "情绪劳动",
+        "音乐战栗",
+        "审美情绪"
+      ]
     }
   ]
 }
