@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>临界：退回原处也回不来，和一个只在无穷大里才有的折点 · 跨站合成 Syn 16</title>
+<meta content="把营养盐减回去湖也不变清，把起因关掉服务器也起不来。七个站写临界，底下是同一只正在变浅的碗：折点、双稳、滞后与临界慢化。这篇讲它为什么成立、各站互相提到了什么，以及它在哪里停下：普适性和临界指数那只包裹，只在少数地方打得开。" name="description"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Serif SC","Songti SC",serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0a0e1a 100%);color:#e4e6eb;line-height:1.95;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+.lang-toggle{position:fixed;top:18px;right:18px;background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:5px;display:flex;z-index:100;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem}
+.lang-toggle a{padding:5px 12px;border-radius:14px;color:#a0a8c0;text-decoration:none;transition:all 0.15s}
+.lang-toggle a.active{background:#7b61ff;color:#fff;font-weight:700}
+.lang-toggle a:not(.active):hover{background:rgba(255,255,255,0.08);color:#fff}
+header{text-align:center;padding:40px 0 8px}
+header .kicker{font-size:0.78rem;color:#7b61ff;letter-spacing:2px;text-transform:uppercase;font-family:"SF Mono",Menlo,monospace;margin-bottom:14px}
+header h1{font-size:1.9rem;font-weight:800;line-height:1.5;background:linear-gradient(135deg,#00d4ff 0%,#7b61ff 50%,#ff6ec4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+header .meta{font-size:0.82rem;color:#6a7080;font-family:"SF Mono",Menlo,monospace}
+.lede{margin:32px 0 8px;padding:18px 22px;background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;border-radius:0 10px 10px 0;color:#c9cede;font-size:0.98rem}
+h2{font-size:1.35rem;font-weight:700;color:#fff;margin:52px 0 18px;padding-left:14px;border-left:4px solid #7b61ff;line-height:1.5}
+h3{font-size:1.05rem;font-weight:700;color:#c4b8ff;margin:32px 0 10px}
+p{margin:14px 0;color:#c9cede}
+strong{color:#fff}
+a{color:#7b61ff;text-decoration:none}
+a:hover{color:#00d4ff}
+ul,ol{margin:14px 0 14px 1.6em;color:#c9cede}
+li{margin:7px 0}
+code{font-family:"SF Mono",Menlo,monospace;font-size:0.86em;background:rgba(0,212,255,0.1);color:#7dd8f0;padding:1px 6px;border-radius:5px}
+pre{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;overflow-x:auto;margin:18px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.76rem;line-height:1.6;color:#a8d8e8}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+blockquote{margin:18px 0;padding:14px 20px;background:rgba(255,255,255,0.03);border-left:3px solid #00d4ff;border-radius:0 10px 10px 0;color:#a8b0c0;font-size:0.92rem}
+.principle{margin:14px 0;padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px}
+.principle b{color:#00d4ff}
+.source{margin:16px 0;padding:11px 16px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.14);border-radius:9px;font-size:0.85rem;color:#8fa5b8;font-family:"SF Mono",Menlo,monospace}
+.source b{color:#7dd8f0;font-weight:600}
+.source a{color:#7dd8f0}
+.source a:hover{color:#fff}
+.sec{padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,0.09)}
+.sec:last-of-type{border-bottom:none;padding-bottom:0}
+.sec>h2:first-child{margin-top:44px}
+footer{text-align:center;padding:56px 0 12px;font-size:0.78rem;color:#5a6378;font-family:"SF Mono",Menlo,monospace}
+footer a{color:#7b61ff}
+@media(max-width:700px){header h1{font-size:1.4rem}.container{padding:32px 16px 60px}h2{font-size:1.2rem}}
+.takeaways{counter-reset:tk;list-style:none;margin:18px 0 0;padding:0;border:1px solid rgba(123,97,255,0.28);border-radius:12px;background:rgba(123,97,255,0.05)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(123,97,255,0.14);font-size:0.95rem;line-height:1.8;color:#c9cede}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#c4b8ff}
+</style>
+
+</head>
+<body>
+<a href="https://cissy0802.github.io/" onmouseout="this.style.opacity=0.55" onmouseover="this.style.opacity=1" style="position:fixed;top:14px;left:14px;font-size:0.82rem;color:inherit;opacity:0.55;text-decoration:none;padding:6px 12px;border:1px solid currentColor;border-radius:20px;z-index:100;backdrop-filter:blur(6px);transition:opacity 0.2s">← Hub</a>
+<div class="lang-toggle">
+<a class="active" href="criticality.html">中文</a>
+<a href="criticality.en.html">EN</a>
+</div>
+<div class="container">
+<header>
+<div class="kicker">// Synthesis · Syn 16</div>
+<h1>临界：退回原处也回不来，和一个只在无穷大里才有的折点</h1>
+<div class="meta">BigCat · 2026-12 · 跨站合成</div>
+</header>
+<div class="lede">物理、复杂性科学、系统设计、章节精读、健康长寿、思维模型、历史，七个站都写过「临界」。烧水、湖泊、机房、血糖和革命毫不相干，各站却反复撞见同一件怪事：把起因撤掉，系统并不回到原来的样子。这篇讲为什么这是同一套推理，它让各站互相提到了什么，以及它在哪里停下。「临界」底下其实压着两只包裹，一只到处能带，另一只只在少数地方打得开。</div>
+<section class="sec">
+<h2>退回原处，为什么回不来</h2>
+<p>荷兰有很多又浅又大的湖。几十年里，农田的化肥随雨水一点点流进去，水一直是清的。直到某一个夏天，水变绿变浑，水草死光。管理部门做了最自然的一件事：把流进湖里的营养盐减回二十年前的水平。湖没有变清。</p>
+<p>2021 年 10 月底，游戏平台 Roblox 停摆了 73 个小时。工程师找到起因，是一项新开的功能，关掉后明显好转；又用几小时前的备份把系统重建起来，先是看起来稳了，随即再一次变坏。</p>
+<p>1791 年 6 月，法国国王路易十六乔装出逃，在边境附近的小镇瓦伦被认出、截回巴黎。人回来了，可他留在宫里的声明已经把立场摊开：他不认这部宪法。议会对外说国王是「被劫持」的，想保住那套保留国王的安排，没保住。</p>
+<p>还有一个病人。让她抑郁的那件事早就过去了，症状却拖了好几个月；好不容易缓过来，一件小事又把她整个打了回去。</p>
+<p>湖、机房、王朝、病人，没有一样共同的成分。奇怪的是，同一张很简单的草图，碗底一颗小球，能同时说明它们为什么回不来，还能指出该怎么救，而且救法都和直觉相反：给湖捞鱼，给机房先断掉全部流量。这张草图凭什么管得这么宽？它又是从哪里开始不灵的？</p>
+</section>
+<section class="sec">
+<h2>一壶水的两种脾气</h2>
+<p>物理站那一期从烧水讲起。温度爬到 100 ℃ 就卡住，继续加热读数不动，能量全拿去把水变成汽，这部分被吞掉的热叫潜热。一块铁升到 770 ℃ 失去磁性，却没有这样的平台，磁性只是连续变弱，到某一点恰好归零。</p>
+<p>分辨这两种脾气要用序参量：一个在有序时不为零、无序时为零的量，磁体的是磁化强度，液和气的是两相密度之差。序参量在转变点跳过去的，叫一级相变，两相共存、要吸放潜热；连续滑到零的，叫连续相变。</p>
+<p>一级相变还有一副面孔，后文全靠它。极干净的水能冷到零下几十度仍是液态，因为越过转变点之后，系统要等一个够大的新相「种子」偶然出现，小种子长不大会自己缩回去。源页把后果列成一串：滞后、亚稳（在不该待的状态里暂时待得住）、一旦启动就一口气完成，全来自这个等种子的过程。</p>
+<p>连续相变那一头是物理学最漂亮的成果。临界点上，关联长度（相隔多远的两处仍倾向处在同一状态）涨到无穷，系统里不再有任何典型尺度，于是只剩幂律一种形式，也就是一种没有典型大小、规模每放大一倍份额就按固定比例减少的分布。更怪的是普适性：水的液气临界点和一块单轴铁磁体，没有任何共同成分，量出来的临界指数（描述各个量怎样趋近临界点的那几个幂次）却在误差内相同，同属一个普适类。物理学家威尔逊用重整化群解释了原因，并因此获得 1982 年诺贝尔奖：把系统一层层粗看，微观细节被精确地冲掉，只剩空间维数、序参量有几个分量、相互作用是否短程这几样决定指数。</p>
+<p>物理页自己画了一条分界：一级相变没有发散的关联长度，所以没有临界指数，谈不上普适性。另一期「更多即不同」又补了一句硬话：严格的折点只在无穷大的系统里存在，拿 20 个水分子做实验，找不到任何突然。</p>
+<div class="source"><b>源页 →</b> 汽化线为什么在临界点断头而固液线永不终结、临界乳光、标度等式 α + 2β + γ = 2、上临界维数为何是 4、KT 拓扑相变：<a href="/physics/phase-transitions-criticality-day33.html">物理 · 相变与临界（Day 33）</a> · 配分函数为何在有限系统里处处光滑、杨振宁与李政道 1952 年的零点定理、有限尺度标度：<a href="/physics/more-is-different-day32.html">物理 · 更多即不同（Day 32）</a></div>
+</section>
+<section class="sec">
+<h2>机房：撤掉起因也停不下来</h2>
+<p>章节精读站读的是 Google 那本《SRE》（网站可靠性工程）的第 21、22 章。第 21 章算的账是：服务被推过额定容量，客户端等不及就重试，一万五的真实需求变成三万、四万五的到达量，算力全花在早已没人等的请求上，有效吞吐（成功且还有人要的那部分）掉到接近零。第 22 章讲级联失效，账更狠。五个副本（同一个服务同时跑着的五份）各跑在 80% 的 CPU 上，看着还剩两成余量。挂掉一个，负载摊给剩下四个，每个变成 100%；延迟上涨、客户端重试；负责调度的系统定期问每个副本「还好吗」，收不到及时回应，就把两个只是忙不过来的副本判成「死了」杀掉，剩下两个要扛 200%。这时把最初坏掉的那个修好放回去，它一上线就被打死。80% 的利用率，意思其实是「只经得起死一个」。</p>
+<p>这一章点名了两条性质：一是非线性，越过某条线就是断崖；二是自持，撤掉触发条件不足以恢复，因为此刻推着系统的已经不是用户流量，而是重试、积压的队列和刚重启、什么都没存的空缓存。</p>
+<p>由此长出几条工程规矩。测试要压到失败之后继续压，专门看负载降回正常时它能不能自己爬回来，很多服务不能，源页说这正是级联失效的定义。救火的标准解是按下「大红按钮」掐断全部流量，再一小批一小批放回来，亚马逊 2020 年恢复 Kinesis 时每小时只加几百台。重试要设预算：每层各重试 3 次、叠三层就是 27 倍；把每个客户端的重试占比压在 10% 以下，整体放大就锁在约 1.1 倍。</p>
+<div class="source"><b>源页 →</b> 为什么容量要按 CPU 而不按每秒请求数来量、自适应节流那条 max(0,(requests−K×accepts)/(requests+1)) 公式、请求重要性四级：<a href="/chapter-deepread/sre-ch21-handling-overload-book33.html">章节精读 · SRE 第 21 章 处理过载</a> · 资源耗尽的四条路怎样互相点火、双峰延迟为何骗过平均值、冷缓存的 10 倍冲击、AWS Kinesis 与 Roblox 两次事故的完整经过：<a href="/chapter-deepread/sre-ch22-addressing-cascading-failures-book34.html">章节精读 · SRE 第 22 章 应对级联失效</a> · 断路器、退避加抖动、舱壁与优雅降级四件武器的取舍：<a href="/system-design/reliability-day23.html">系统设计 · 可靠性（Day 23）</a></div>
+</section>
+<section class="sec">
+<h2>身体：一条慢慢掉的曲线，和一条画上去的线</h2>
+<p>健康长寿站的代谢那一期讲的是另一种「临界」。糖化血红蛋白（HbA1c，反映前两三个月的血糖均值）升到 5.7%，化验单才标「糖尿病前期」，而此时负责分泌胰岛素的 β 细胞往往已损失一半以上。在那之前的十到十五年里，身体靠多分泌胰岛素把血糖按在正常范围，只看血糖什么也看不见。</p>
+<p>这一页自己做了跨学科对读，而且两头都说到了。像的一面：口服糖耐量试验里胰岛素峰值延后、连续血糖仪上的波动加剧，很像系统逼近崩溃前「受扰后回得慢、晃得大」。不像的一面：生态系统常在临界点突然翻转，β 细胞功能却是多年里一点点流失的，诊断那条线只是人为划定。同一页还写到，HbA1c 在 5.0% 到 5.6% 之间，心血管事件已随数值线性上升。</p>
+<p>心血管那一期留下一个更刺眼的反差。复杂性科学说，逼近临界时波动会变大；可心率的危险信号恰恰是变异性下降，健康的心跳本来就该灵活地抖。同一个「抖得多」，在一个系统里是警报，在另一个系统里是健康。</p>
+<p>复杂性科学站把抑郁读成有两个稳态的系统：抑郁态有自己的维持回路（睡眠紊乱、反刍、退缩），不需要持续的打击；刚恢复的人站在浅谷里，小事就能把她推回去。源页写明这仍有争议，证据是间接的。</p>
+<div class="source"><b>源页 →</b> 代谢三件套怎么查、HOMA-IR 怎么自算、ApoB 与 LDL-C 的区别、绝经过渡期的内脏脂肪漂移、康吉莱姆《正常与病理》：<a href="/health-longevity/metabolic-day4.html">健康长寿 · 代谢健康（Day 4）</a> · CAC 评分、Lp(a)、家测血压与隐匿高血压、HRV 怎样只跟自己的 7 日均值比：<a href="/health-longevity/cardiovascular-day5.html">健康长寿 · 心血管长寿（Day 5）</a></div>
+</section>
+<section class="sec">
+<h2>人群：一张阈值的分布表</h2>
+<p>思维模型站的「创新扩散」一期讲引爆点。社会学家格兰诺维特的阈值模型说，每个人心里有一个数：周围得有多少人先做，我才跟。能不能引爆，看的是这些阈值能不能首尾相接成一条链。关键不在平均值，在分布：只要一个人的阈值高了一档，链条可能就在那里断掉，同一群人、同一个点子，可以引爆也可以哑火。源页把它和传染病的再生数、渗流归到同一个数学结构下：低于临界质量，每一次采纳带不动足够的下一次，自己熄灭。</p>
+<p>历史站讲现代革命那一期在跨学科对读里引了同一个模型：1848 年欧洲约五十场革命，像是各城的阈值分布被电报连成了一张网。同一页的结论却很克制：瓦伦取决于国王本人的立场，1848 取决于各邦军队的忠诚，这些是结构；1917 年 10 月取决于一个人的意志和一次十比二的投票。结构塑造概率，个别时刻仍然存在真正的分岔。</p>
+<p>讲帝国崩解那一期给出的综合几乎是同一句话：结构决定会不会脆，偶然决定何时碎、碎成什么样。罗马的地基早已透支，378 年阿德里安堡那一仗决定了它在哪一刻垮。</p>
+<div class="source"><b>源页 →</b> 早期采纳者与鸿沟、保龄球道策略、S 曲线拐点处二阶导已经转负：<a href="/mental-models/innovation-diffusion-day60.html">思维模型 · 创新扩散（Day 60）</a> · 杜桑·卢维杜尔的甘蔗田、法兰克福议会被拒收的皇冠、「两个政权」与分布式系统里的脑裂：<a href="/history/revolutions-day59.html">历史 · 现代革命的基因（Day 59）</a> · 奥斯曼与苏联的结局、核心不愿再为帝国买单、崩溃之后谁来承接：<a href="/history/empire-collapse-day15.html">历史 · 帝国兴衰（Day 15）</a></div>
+</section>
+<section class="sec">
+<h2>共通点：一只正在变浅的碗</h2>
+<p>把这些现场接起来的是复杂性科学站讲分岔的那一期。把系统此刻的状态想成一颗小球，待在一道山谷的谷底。踢它一下，它晃两下滚回原处，这就是动力学里「稳定」的全部意思。外部条件被慢慢推着走，比如湖里每年的营养盐、服务收到的请求量，源页把这类单调推进的量叫驱动量。驱动量一点点变大，山谷一点点变浅，小球却还在谷底，看上去和五年前没有区别。到某个值，谷和旁边那道坎合并、消失，这一刻叫折点。小球不是被推出去的，是脚下的地没了，只好滚进另一道谷。</p>
+<p>折点之前往往有两道谷同时存在，这叫双稳：同样的外部条件下，湖可以清也可以浑，看它当初落进了哪一道。每个状态都靠自己的正反馈回路稳住。浑水态的回路是藻多、光少、水草死、底泥被风吹起、水更浑；机房的回路是超时、重试、负载更高、更多超时。两条回路的内容毫不相干，形状一模一样：失败的结果变成下一次失败的原因。SRE 那一章给审设计的判据就是这一句。</p>
+<p>双稳带来两条跃迁的路。一条是驱动量把谷抹平，非跳不可；一条是谷还在，但来了一下够大的扰动，把球直接掀过中间的坎。牙买加北岸的珊瑚礁两条一起走：几十年过度捕捞把谷削浅，1980 年的飓风和 1983 年海胆大批死亡把球掀了过去，珊瑚覆盖率从约五成掉到个位数。帝国那一期说的「结构决定会不会脆，偶然决定何时碎」，放进这张图里就是这两条路：结构管谷的深浅，偶然是那一脚。</p>
+<p>再往下一步就是滞后。往上推和往下退的折点不在同一处，记作 F₁ 和 F₂，F₂ 往往远在左边。湖越过 F₁ 变浑，把营养盐减回 F₁ 左边一点没用，浑水态在那一段照样稳定，要一直退过 F₂ 才回得来。「诱因早就消失了，为什么还没好」，在有滞后的系统里不是矛盾，它就是滞后的定义。物理站讲一级相变用的也是这一串词：滞后、亚稳、等一个种子、一旦启动就一口气完成。</p>
+<svg font-family="-apple-system,'PingFang SC','Noto Sans SC',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#6a7080"/></marker><marker id="ahp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#c4b8ff"/></marker></defs>
+<rect x="20" y="14" width="680" height="262" rx="12" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+<line x1="70" y1="250" x2="660" y2="250" stroke="#4a5068" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="70" y1="250" x2="70" y2="40" stroke="#4a5068" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="664" y="268" fill="#8a90a8" font-size="12" text-anchor="end">驱动量（营养盐负荷 / 请求量）→</text>
+<text x="80" y="36" fill="#8a90a8" font-size="12">系统状态</text>
+<path d="M90,70 C250,74 400,88 470,118" fill="none" stroke="#00d4ff" stroke-width="2.6"/>
+<path d="M470,118 C505,135 470,170 380,190 C300,206 255,212 250,222" fill="none" stroke="#6a7080" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M250,222 C330,226 480,230 640,232" fill="none" stroke="#ff6ec4" stroke-width="2.6"/>
+<line x1="470" y1="126" x2="470" y2="220" stroke="#c4b8ff" stroke-width="1.6" marker-end="url(#ahp)"/>
+<line x1="250" y1="214" x2="250" y2="82" stroke="#c4b8ff" stroke-width="1.6" marker-end="url(#ahp)"/>
+<circle cx="470" cy="118" r="4" fill="#c4b8ff"/>
+<circle cx="250" cy="222" r="4" fill="#c4b8ff"/>
+<text x="480" y="106" fill="#c4b8ff" font-size="13" font-weight="700">F₁ 往上推，到这里一跳</text>
+<text x="262" y="246" fill="#c4b8ff" font-size="13" font-weight="700">F₂ 往回退，要退到这里</text>
+<text x="100" y="58" fill="#00d4ff" font-size="12.5">好的那道谷：清水 · 服务健康</text>
+<text x="680" y="214" fill="#ff6ec4" font-size="12.5" text-anchor="end">坏的那道谷：浑水 · 重试风暴</text>
+<text x="360" y="152" fill="#8a90a8" font-size="11.5" text-anchor="middle">虚线：分水岭，存在但待不住</text>
+<text x="82" y="268" fill="#8a90a8" font-size="11.5">F₂ 与 F₁ 之间：同一个驱动量，两种状态都稳</text>
+<text x="40" y="306" fill="#c4b8ff" font-size="13" font-weight="700">系统</text>
+<text x="130" y="306" fill="#c4b8ff" font-size="13" font-weight="700">把坏状态稳住的回路</text>
+<text x="430" y="306" fill="#c4b8ff" font-size="13" font-weight="700">回来的办法（不只是撤掉起因）</text>
+<line x1="30" y1="316" x2="690" y2="316" stroke="rgba(255,255,255,0.12)"/>
+<text x="40" y="342" fill="#e4e6eb" font-size="12.5">浅湖</text>
+<text x="130" y="342" fill="#a8b0c0" font-size="12">藻多 → 光少 → 水草死 → 底泥悬起 → 更浑</text>
+<text x="430" y="342" fill="#a8b0c0" font-size="12">营养盐压到远低于翻车时 + 捞鱼</text>
+<text x="40" y="376" fill="#e4e6eb" font-size="12.5">机房</text>
+<text x="130" y="376" fill="#a8b0c0" font-size="12">超时 → 重试 → 负载更高 → 更多超时</text>
+<text x="430" y="376" fill="#a8b0c0" font-size="12">掐断全部流量 + 一小批一小批放回</text>
+<text x="40" y="410" fill="#e4e6eb" font-size="12.5">银行</text>
+<text x="130" y="410" fill="#a8b0c0" font-size="12">怕别人先取 → 大家都去取 → 真的倒闭</text>
+<text x="430" y="410" fill="#a8b0c0" font-size="12">存款保险：把挤兑那个均衡整个消掉</text>
+<text x="360" y="452" fill="#6a7080" font-size="11" text-anchor="middle">示意图，非实测数据。三行分别取自复杂性科学站（浅湖、银行）与章节精读站（机房）</text>
+</svg>
+<p>这张图还藏着一个预警。小球的位置在折点前几乎不动，变的只有它被碰一下之后回来得多快，谷越浅回得越慢，这叫临界慢化。复杂性站讲预警那一期把它写成一行式子：下一刻 = α × 这一刻 + 一点随机推力，α 是偏差留到下一刻的比例。α 往 1 爬，相邻读数越来越像（滞后 1 自相关上升），摆幅按 1/√(1−α²) 变宽。</p>
+<p>这个联系是真的，凭的是它做出过常识做不出、又被检验过的预测。2011 年，一组研究者往美国威斯康星州的 Peter Lake 里逐步投放大嘴鲈鱼，故意把整个食物网往翻转那头推，旁边留一个没动过的湖作对照；食物网真正翻转的一年多以前，被操纵那个湖的方差和自相关就开始上升了。那一行式子对鱼、藻和浮游动物一无所知。荷兰人后来救湖的办法也一样：一边把营养盐压到远低于翻车时的水平，一边把吃浮游动物的鱼大批捞走，让浮游动物去吃藻，把湖硬生生踢过分水岭。捞鱼跟磷有什么关系？只看起因，推不出这个动作；在双稳的图里，它只是把球挪进另一道谷的吸引域，也就是最终会滚进那道谷的那片起点。</p>
+<p>它能管这么宽，源页给了原因：慢化、方差、自相关只依赖系统在平衡点附近的线性化行为，与具体机制无关。只要底下是一颗球在一道慢慢变浅的谷里，算出来的就是同一组东西。</p>
+<div class="source"><b>源页 →</b> 跳跃屈曲与结构规范、知觉翻转的滞后与心理物理学的双向扫描、孟子的牛山、复发为什么不需要新的打击、多稳态里「恢复」该怎么定义：<a href="/complexity-science/bifurcation-tipping-topic10.html">复杂性科学 · 分岔与临界转变（Topic 10）</a> · 2012 年蓝藻实验、空间上的方差怎样顶替多年的时间序列、窗口与去趋势这两个自由参数、桥梁敲击测出来的常常是天气：<a href="/complexity-science/critical-slowing-down-topic36.html">复杂性科学 · 临界慢化与早期预警（Topic 36）</a></div>
+</section>
+<section class="sec">
+<h2>互联换来了什么</h2>
+<p>机制跟着词一起过去时，拿到的不止一个比喻，是一整套已经推好的结论。几个站从这里各提走了一些自己原本没有的东西。</p>
+<h3>机房拿到了「回退到多低」</h3>
+<p>SRE 靠事故复盘攒出来的规矩，在双稳的图里各有位置：「降回正常后能不能自己爬回来」是在测滞后，「大红按钮加慢放量」是把球踢过分水岭，跟荷兰人捞鱼是同一个动作。图还多给了几样东西。触发阈值和恢复阈值要分成两个数，恢复阈值明显更低，电路里的施密特触发器、自动扩容和熔断器（下游错误太多就暂时切断调用的开关）用的都是这一招。每条降级预案要补一栏「回退到多低」，默认低于出事时的水平。恢复的判据别写成「错误率回到正常」，错误率是状态，它回到正常时那条回路可能还在跑；该看的是在途请求数和重试占比。</p>
+<p>银行那一行还能再借一把尺子。经济学家戴蒙德与迪布维格 1983 年的模型说，存款保险管用，不是因为备够了钱，而是把挤兑那个均衡整个消掉了，所以常常不用真赔。复杂性站据此说：救助先问改的是资源量还是均衡结构，只补资源的得一直补下去。拿这把尺子读重试预算（这是我并读两页的读法，源页没这样写）：它不加一台机器，却把「重试越多越慢」那条路堵死。</p>
+<h3>医学拿到了「看斜率」</h3>
+<p>临界慢化那一期引了 1999 年《新英格兰医学杂志》一项 2428 人的研究：运动停止后第一分钟心率下降不超过 12 次的人，六年内死亡率 19%，恢复正常的那组是 5%。被测的不是心率高低，是标准扰动之后回来的速度。抑郁的双稳读法给了维持期治疗一个很具体的目标：不只是消除症状（那是状态），而是把人按在离折点更远的地方，这能解释为什么症状一消就停药，复发率会明显上升。源页对这一条打了折扣，照样带上：抑郁是不是真的双稳仍有争议。</p>
+<p>心血管页那个反差提醒医学，这件工具不能乱指。预警那一期列的第一个坑就是选错变量：慢化只出现在和正在失稳的方向耦合的量上。心率变异性下降是坏事，不说明慢化理论错了，只说明它量的不是那个方向上的回弹。</p>
+<h3>人群和历史拿到了「看分布」和一道算术题</h3>
+<p>阈值模型把问题从「平均有多不满」换成「阈值怎么分布、链断在哪一档」，思维模型站据此建议先在一个小网络里把密度堆过临界质量。复杂性站又把史学里的「关键节点」改写成一份判据：处在折点附近、两种结果都能长期自我维持、把当时的条件恢复原样制度也不跟着回去。这样一来，关键节点要用「后来回不去」来认，而不是用当时有多戏剧性来认。</p>
+<p>最有用的或许是预警那一期的算术。跃迁是罕见事件：一个灵敏度 75%、误报率 10% 的报警器，在跃迁本来就少的地方，响起来时只有约 13% 是对的。美国学者罗伯塔·沃尔斯泰特 1962 年研究珍珠港，得出的结论正是这道题在历史里的样子：信号事前全都在，淹没在同样多指向别处的信号里，瓶颈是基率和响应的代价，不是灵敏度。所以预警只适合接便宜、可逆的动作，更稳的办法常常是提高可逆性，让跃迁真来了也不那么贵。</p>
+<div class="source"><b>源页 →</b> 施密特触发器与「回退到多低」那一栏、存款保险为何常常不用真赔、关键节点三条判据及其在史学里为何只剩整理叙事的力气：<a href="/complexity-science/bifurcation-tipping-topic10.html">复杂性科学 · 分岔与临界转变（Topic 10）</a> · 13% 那道算术的完整推法、扁鹊长兄的困境、预警指标被考核之后怎样被抹平：<a href="/complexity-science/critical-slowing-down-topic36.html">复杂性科学 · 临界慢化与早期预警（Topic 36）</a></div>
+</section>
+<section class="sec">
+<h2>断裂点：两只包裹，只有一只跟着走</h2>
+<p>回头看物理站画的那条分界，就能看清「临界」这个词在各站之间旅行时带着什么。它其实是两只包裹。</p>
+<p>第一只是折点包裹：折点、双稳、滞后、临界慢化。它要的东西不多，一个被慢慢推着走的驱动量，一条能把坏状态稳住的回路，再加上平衡点附近的线性化。复杂性站的推导从头到尾只用到一颗球和一道谷，没有用到「粒子数趋于无穷」，所以一个湖、五个副本的服务都装得下。前面各站提到的货都出自这一只。</p>
+<p>第二只是临界点包裹：普适类、临界指数、重整化群、「细节被精确冲掉」。这是物理学最值钱的那部分，可它要的条件硬得多：有序参量，有发散的关联长度，有一组能被不同体系独立重现、彼此满足标度等式的指数，还要系统大到可以当成无穷。物理页说得直白，一级相变连这只包裹都打不开；把训练曲线上任何一段陡坡叫「相变」只是修辞；「大脑运行在临界点」是有力的假说，不是定论；「运行在临界点上最优」则是把一个描述性的概念偷换成了规范性的建议，真站在临界点上，一点噪声就能让整个系统翻面。</p>
+<p>商业和历史写作里的「临界点」，常见的毛病是拿第二只包裹的名气去卖第一只包裹的故事，或者两只都没打开，只借了形状。复杂性站讲过这门生意塌过一次：1970 年代的突变论被大规模套到监狱暴动、股市崩盘上，1977 年《自然》上一篇批评基本终结了那一波。数学没错，错在那些应用没有指认驱动量、没有可测的状态量、没有可证伪的预测。</p>
+<p>所以判据可以排成三道关，逐道去过：</p>
+<svg font-family="-apple-system,'PingFang SC','Noto Sans SC',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 600" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#6a7080"/></marker></defs>
+<rect x="30" y="20" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="50" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">① 说得出驱动量和状态量吗？</text>
+<text x="220" y="74" fill="#a8b0c0" font-size="12" text-anchor="middle">各自是什么、单位是什么</text>
+<rect x="470" y="26" width="220" height="60" rx="10" fill="rgba(255,110,196,0.08)" stroke="rgba(255,110,196,0.45)"/>
+<text x="580" y="52" fill="#ff9ed8" font-size="13" font-weight="700" text-anchor="middle">修辞：只借了形状</text>
+<text x="580" y="73" fill="#a8b0c0" font-size="11.5" text-anchor="middle">1977 年突变论的下场</text>
+<text x="440" y="48" fill="#8a90a8" font-size="12" text-anchor="middle">否</text>
+<line x1="410" y1="56" x2="466" y2="56" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="114" fill="#8a90a8" font-size="12" text-anchor="middle">是</text>
+<line x1="220" y1="120" x2="220" y2="146" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="150" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="180" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">② 有双向的观测吗？</text>
+<text x="220" y="204" fill="#a8b0c0" font-size="12" text-anchor="middle">把驱动量退回去，状态回来了没有</text>
+<rect x="470" y="156" width="220" height="60" rx="10" fill="rgba(255,110,196,0.08)" stroke="rgba(255,110,196,0.45)"/>
+<text x="580" y="182" fill="#ff9ed8" font-size="13" font-weight="700" text-anchor="middle">只是一段很陡的响应</text>
+<text x="580" y="203" fill="#a8b0c0" font-size="11.5" text-anchor="middle">诊断切点、单向的历史</text>
+<text x="440" y="178" fill="#8a90a8" font-size="12" text-anchor="middle">否</text>
+<line x1="410" y1="186" x2="466" y2="186" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="244" fill="#8a90a8" font-size="12" text-anchor="middle">是</text>
+<line x1="220" y1="250" x2="220" y2="276" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="280" width="660" height="84" rx="10" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.45)"/>
+<text x="360" y="310" fill="#7dd8f0" font-size="14" font-weight="700" text-anchor="middle">折点包裹可以打开</text>
+<text x="360" y="334" fill="#c9cede" font-size="12" text-anchor="middle">滞后 · 进出阈值分开设 · 回退要退得比出事时更低 · 救法可以是挪球而不只是改驱动量</text>
+<text x="360" y="354" fill="#c9cede" font-size="12" text-anchor="middle">慢化预警可用，但先算基率账，只接便宜、可逆的动作</text>
+<text x="220" y="386" fill="#8a90a8" font-size="12" text-anchor="middle">还想要更多</text>
+<line x1="220" y1="392" x2="220" y2="418" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="422" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="452" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">③ 有序参量和可重复的指数吗？</text>
+<text x="220" y="476" fill="#a8b0c0" font-size="12" text-anchor="middle">关联长度会不会发散，系统够不够大</text>
+<rect x="470" y="428" width="220" height="60" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.25)"/>
+<text x="580" y="454" fill="#e4e6eb" font-size="13" font-weight="700" text-anchor="middle">到此为止</text>
+<text x="580" y="475" fill="#a8b0c0" font-size="11.5" text-anchor="middle">别谈普适性，别谈「临界最优」</text>
+<text x="440" y="450" fill="#8a90a8" font-size="12" text-anchor="middle">否</text>
+<line x1="410" y1="458" x2="466" y2="458" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="516" fill="#8a90a8" font-size="12" text-anchor="middle">是</text>
+<line x1="220" y1="522" x2="220" y2="548" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="552" width="380" height="40" rx="10" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.45)"/>
+<text x="220" y="577" fill="#7dd8f0" font-size="13" font-weight="700" text-anchor="middle">临界点包裹：普适类、指数、重整化群</text>
+</svg>
+<p>拿几个各站里真出现过的说法试一遍。机房的级联失效过前两关：驱动量是请求量和利用率，状态量是在途请求和重试占比，SRE 的压测本身就是双向观测；它停在第二只包裹门外，谈指数没有意义。荷兰浅湖同样过前两关。</p>
+<p>HbA1c 的 5.7% 停在第二关。β 细胞功能是多年里一点点流失的，5.0% 到 5.6% 之间风险已经在线性上升，诊断线是画在一条连续曲线上的刻度，不是谷消失的地方。代谢页借慢化的眼光读胰岛素曲线，测的是「代偿还剩多少」，用在模型这一档就够，只是别顺手许诺一次翻转。</p>
+<p>1848 年和「关键节点」卡在第一、二关之间。阈值模型本身是个说得清的模型，可历史上没有一根能反复来回推的参数轴，也测不出独立的驱动量，双稳在史学里几乎无法证伪。复杂性站的结论是：能借走的是判据的结构，尤其是「用不可逆来筛选，而不是用戏剧性」，不是它的检验力。历史站自己写的也是「像是」，这是诚实的借法。思维模型站的阈值卡片也是：它借的是一个定义清楚的模型，「先堆局部密度」正是从模型推出来的，没有冒充物理定律。</p>
+<p>「团队文化发生了相变」过不了第一关。「大脑运行在临界点」卡在第三关，物理页把它记作有力的假说而非定论。</p>
+<p>还有三条附在关后的折扣，都来自源页。其一，渐变才是缺省：2020 年一项对大批生态响应数据的汇总，没有找到普遍可迁移的突变阈值，双稳才是需要举证的那一方。其二，「不可逆」必须带时间：浅湖是十年到几十年，森林是百年，冰盖是千年。其三，有些跃迁原则上不给窗口：被噪声直接踢过去的跃迁没有慢化，末次冰期那些几十年里气温骤升十几度的突变就查不到；地壳这类一直待在临界附近的系统，根本没有一个正在被逼近的折点。</p>
+<p>折扣不是免责声明。复杂性站最后补的一句反倒让第一只包裹更硬：对可逆的东西，证据不足是等一等的理由；对真有滞后的系统，证据不足意味着事后补救不了，所以是提前行动的理由。</p>
+<div class="source"><b>源页 →</b> 一次陡跳的三种同样自洽的解释、Hillebrand 2020 那盆冷水、突变论 1977 年那场争论的始末：<a href="/complexity-science/bifurcation-tipping-topic10.html">复杂性科学 · 分岔与临界转变（Topic 10）</a> · 噪声触发型与速率触发型跃迁、2023 年大西洋翻转环流预警论文的更正、海城与唐山：<a href="/complexity-science/critical-slowing-down-topic36.html">复杂性科学 · 临界慢化与早期预警（Topic 36）</a> · 「临界最优」为何被滥用、平均场在四维以上为何反而对：<a href="/physics/phase-transitions-criticality-day33.html">物理 · 相变与临界（Day 33）</a></div>
+</section>
+<section class="sec">
+<h2>收尾：三档用法</h2>
+<p>说到「临界」时，可以按手上有什么分三档来用。</p>
+<p>能算数的，当测量。利用率、重试占比、在途请求数；同样大小的扰动之后回到基线要多久；运动后的心率恢复；高频数据里的方差和自相关；物理里那组彼此约束的临界指数。这一档可以直接拿去做决定，前提是采样够快，月平均会把慢化信号抹掉。</p>
+<p>机制说得清的，当模型。折点、双稳、滞后这一套，阈值分布，挤兑的双均衡，把抑郁读成双稳（照带争议）。这一档给的是方向和预案：回退要更低，救法可以是挪球，恢复看回路不看状态。</p>
+<p>两样都没有的，承认是修辞。「迎来了相变」「行业走到了临界点」，在卖增长、卖减肥、卖组织变革的文案里，大多既说不出驱动量，也没人把条件退回去看过。修辞不是罪过，只是别拿它去做那种「反正回不去了」的决定。</p>
+</section>
+<section class="sec">
+<h2>十条要点</h2>
+<ol class="takeaways">
+<li>物理站区分两种相变：一级相变序参量跳变、有潜热和滞后，连续相变序参量滑到零、临界点上关联长度发散。</li>
+<li>普适性让水的液气临界点和单轴铁磁体量出相同的临界指数，但一级相变没有发散的关联长度，谈不上普适性。</li>
+<li>SRE 级联失效的定义是正反馈让失效自持：五个副本各跑 80% CPU 时只经得起死一个，撤掉起因也不会自己恢复。</li>
+<li>鞍结分岔里驱动量把稳态所在的谷抹平，系统只能跳走；跨过折点那一刻驱动量本身并无异常。</li>
+<li>滞后意味着往上推和往下退的折点不在同一处，浅湖要变清，营养盐得退到远低于翻车时的水平。</li>
+<li>临界慢化让系统逼近折点时回弹变慢，Peter Lake 整湖实验在食物网翻转一年多前就测到方差和自相关上升。</li>
+<li>荷兰浅湖靠捞鱼、机房靠掐断全部流量再慢慢放量，两者都是把系统挪进好的吸引域，而不只是撤掉起因。</li>
+<li>跃迁罕见时，灵敏度 75%、误报率 10% 的报警器响起只有约 13% 是对的，预警只适合触发便宜、可逆的动作。</li>
+<li>折点包裹只要慢驱动量、自维持回路和双向观测就能用；普适性和临界指数还需要序参量、可重复指数和足够大的系统。</li>
+<li>HbA1c 5.7% 是画在连续风险曲线上的诊断线，不是折点；史学里的关键节点只能借判据结构，借不到检验力。</li>
+</ol>
+</section>
+<footer>
+<a href="/index.zh.html">← BigCat's Learning Hub</a> · <a href="/synthesis/index.html">跨站合成</a>
+</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+</body></html>

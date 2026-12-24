@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Criticality: Back Where You Started and Still Broken, and a Sharp Edge That Exists Only at Infinity · Synthesis Syn 16</title>
+<meta content="Cut the nutrients and the lake stays murky; remove the trigger and the servers stay down. Seven sites write about tipping points, and underneath is one bowl getting shallower: folds, bistability, hysteresis and critical slowing down. Why it holds, what each site borrows, and where it stops: universality and critical exponents open in only a few places." name="description"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"SF Pro Display","Noto Serif SC","Songti SC",serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0a0e1a 100%);color:#e4e6eb;line-height:1.95;min-height:100vh}
+.container{max-width:780px;margin:0 auto;padding:48px 24px 80px}
+.lang-toggle{position:fixed;top:18px;right:18px;background:rgba(255,255,255,0.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:5px;display:flex;z-index:100;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem}
+.lang-toggle a{padding:5px 12px;border-radius:14px;color:#a0a8c0;text-decoration:none;transition:all 0.15s}
+.lang-toggle a.active{background:#7b61ff;color:#fff;font-weight:700}
+.lang-toggle a:not(.active):hover{background:rgba(255,255,255,0.08);color:#fff}
+header{text-align:center;padding:40px 0 8px}
+header .kicker{font-size:0.78rem;color:#7b61ff;letter-spacing:2px;text-transform:uppercase;font-family:"SF Mono",Menlo,monospace;margin-bottom:14px}
+header h1{font-size:1.9rem;font-weight:800;line-height:1.5;background:linear-gradient(135deg,#00d4ff 0%,#7b61ff 50%,#ff6ec4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+header .meta{font-size:0.82rem;color:#6a7080;font-family:"SF Mono",Menlo,monospace}
+.lede{margin:32px 0 8px;padding:18px 22px;background:rgba(123,97,255,0.08);border-left:3px solid #7b61ff;border-radius:0 10px 10px 0;color:#c9cede;font-size:0.98rem}
+h2{font-size:1.35rem;font-weight:700;color:#fff;margin:52px 0 18px;padding-left:14px;border-left:4px solid #7b61ff;line-height:1.5}
+h3{font-size:1.05rem;font-weight:700;color:#c4b8ff;margin:32px 0 10px}
+p{margin:14px 0;color:#c9cede}
+strong{color:#fff}
+a{color:#7b61ff;text-decoration:none}
+a:hover{color:#00d4ff}
+ul,ol{margin:14px 0 14px 1.6em;color:#c9cede}
+li{margin:7px 0}
+code{font-family:"SF Mono",Menlo,monospace;font-size:0.86em;background:rgba(0,212,255,0.1);color:#7dd8f0;padding:1px 6px;border-radius:5px}
+pre{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;overflow-x:auto;margin:18px 0;font-family:"SF Mono",Menlo,monospace;font-size:0.76rem;line-height:1.6;color:#a8d8e8}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+blockquote{margin:18px 0;padding:14px 20px;background:rgba(255,255,255,0.03);border-left:3px solid #00d4ff;border-radius:0 10px 10px 0;color:#a8b0c0;font-size:0.92rem}
+.principle{margin:14px 0;padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px}
+.principle b{color:#00d4ff}
+.source{margin:16px 0;padding:11px 16px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.14);border-radius:9px;font-size:0.85rem;color:#8fa5b8;font-family:"SF Mono",Menlo,monospace}
+.source b{color:#7dd8f0;font-weight:600}
+.source a{color:#7dd8f0}
+.source a:hover{color:#fff}
+.sec{padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,0.09)}
+.sec:last-of-type{border-bottom:none;padding-bottom:0}
+.sec>h2:first-child{margin-top:44px}
+footer{text-align:center;padding:56px 0 12px;font-size:0.78rem;color:#5a6378;font-family:"SF Mono",Menlo,monospace}
+footer a{color:#7b61ff}
+@media(max-width:700px){header h1{font-size:1.4rem}.container{padding:32px 16px 60px}h2{font-size:1.2rem}}
+.takeaways{counter-reset:tk;list-style:none;margin:18px 0 0;padding:0;border:1px solid rgba(123,97,255,0.28);border-radius:12px;background:rgba(123,97,255,0.05)}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid rgba(123,97,255,0.14);font-size:0.95rem;line-height:1.8;color:#c9cede}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-family:"SF Mono",Menlo,monospace;font-size:0.78rem;color:#c4b8ff}
+</style>
+
+</head>
+<body>
+<a href="https://cissy0802.github.io/" onmouseout="this.style.opacity=0.55" onmouseover="this.style.opacity=1" style="position:fixed;top:14px;left:14px;font-size:0.82rem;color:inherit;opacity:0.55;text-decoration:none;padding:6px 12px;border:1px solid currentColor;border-radius:20px;z-index:100;backdrop-filter:blur(6px);transition:opacity 0.2s">← Hub</a>
+<div class="lang-toggle">
+<a href="criticality.html">中文</a>
+<a class="active" href="criticality.en.html">EN</a>
+</div>
+<div class="container">
+<header>
+<div class="kicker">// Synthesis · Syn 16</div>
+<h1>Criticality: Back Where You Started and Still Broken, and a Sharp Edge That Exists Only at Infinity</h1>
+<div class="meta">BigCat · 2026-12 · Synthesis</div>
+</header>
+<div class="lede">Seven sites in this hub have written about tipping points and criticality: physics, complexity science, system design, the chapter deep-reads, health and longevity, mental models, and history. Boiling water, lakes, server fleets, blood sugar and revolutions have nothing in common, yet the sites keep meeting the same strange fact: remove the cause, and the system does not go back. This essay asks why that is one line of reasoning, what it lets the sites borrow from each other, and where it stops. Underneath "critical" there are two packages: one travels almost anywhere, the other opens in only a few places.</div>
+<section class="sec">
+<h2>Back where you started, and still broken</h2>
+<p>The Netherlands has many large, shallow lakes. For decades fertilizer washed in from the fields, and for decades the water stayed clear. Then one summer it turned green and murky and the water plants died. The authorities did the obvious thing: they cut the nutrients flowing into the lake back to where they had been twenty years earlier. The lake stayed murky.</p>
+<p>In late October 2021 the game platform Roblox went down for 73 hours. Engineers found the cause, a newly enabled feature, and switching it off helped. They rebuilt the system from a backup taken hours earlier; it looked stable, then fell over again.</p>
+<p>In June 1791 Louis XVI of France slipped out of Paris in disguise and was recognized and stopped at Varennes, a small town near the border. The king came back, but the statement he had left in the palace said plainly that he rejected the new constitution. The assembly announced he had been "abducted," hoping to save a settlement that kept a king. It failed.</p>
+<p>And a patient. Whatever pushed her into depression ended long ago, yet the symptoms hang on for months. When she finally climbs out, something small knocks her straight back in.</p>
+<p>A lake, a data center, a monarchy and a person share no ingredient at all. Still, one very simple sketch, a ball sitting at the bottom of a bowl, explains why none of them came back. It even tells you how to rescue them, and the rescues sound wrong: take fish out of the lake, cut all traffic to the servers. Why should one sketch reach so far? And where does it stop working?</p>
+</section>
+<section class="sec">
+<h2>Two tempers of a kettle</h2>
+<p>The physics site starts with boiling water. At 100 °C the thermometer stalls; you keep heating and the reading does not move, because all the energy goes into turning water into steam. That swallowed heat is called latent heat. A bar of iron heated to 770 °C loses its magnetism with no such plateau. The magnetism simply fades and reaches zero at one point.</p>
+<p>To tell the two apart, physicists use an order parameter: a quantity that is nonzero in the ordered state and zero in the disordered one. For a magnet it is the magnetization; for liquid and gas it is the difference in density between the two. If the order parameter jumps at the transition, it is a first-order transition, with the two phases coexisting and latent heat absorbed or released. If it slides continuously to zero, the transition is continuous.</p>
+<p>First-order transitions have another face, and this essay leans on it. Very pure water can be cooled tens of degrees below zero and stay liquid, because once past the transition point the system has to wait for a seed of the new phase that happens to be big enough; small seeds shrink back. The source page lists the consequences in one breath: hysteresis, metastability (staying put for a while in a state you should not be in), and, once things get going, an avalanche that finishes the job. All of it comes from that wait for a seed.</p>
+<p>At the continuous end lies one of physics' finest results. At a critical point the correlation length, the distance over which two regions still tend to be in the same state, grows without limit. No typical scale survives, and only one functional form remains possible: a power law, a distribution with no typical size, in which each doubling of size cuts the share by a fixed ratio. Stranger still is universality. The liquid-gas critical point of water and a uniaxial ferromagnet share no ingredient, yet their critical exponents (the powers that describe how each quantity approaches the critical point) agree within experimental error; they belong to one universality class. The physicist Kenneth Wilson explained why with the renormalization group, which won him the 1982 Nobel Prize: view the system more and more coarsely and microscopic details wash out exactly, leaving only the number of dimensions, the number of components of the order parameter, and whether the interactions are short-range.</p>
+<p>The physics page draws a line itself. A first-order transition has no diverging correlation length, so it has no critical exponents and no universality. Another issue, "More Is Different," adds a harder fact: a strictly sharp transition exists only in an infinitely large system. Run the experiment with 20 water molecules and nothing sudden ever happens.</p>
+<div class="source"><b>Source pages →</b> why the boiling line ends at the critical point while the melting line never does, critical opalescence, the scaling relation α + 2β + γ = 2, why the upper critical dimension is 4, the KT topological transition: <a href="/physics/phase-transitions-criticality-day33.html">Physics · Phase Transitions and Criticality (Day 33)</a> · why the partition function is smooth for any finite system, the 1952 Yang–Lee zeros, finite-size scaling: <a href="/physics/more-is-different-day32.html">Physics · More Is Different (Day 32)</a></div>
+</section>
+<section class="sec">
+<h2>The data center: remove the cause, and it keeps going</h2>
+<p>The chapter deep-read site works through chapters 21 and 22 of Google's book on Site Reliability Engineering. In chapter 21, a service pushed past its rated capacity makes clients give up and retry, so 15,000 requests a second of real demand become 30,000 or 45,000 arrivals; the CPUs spend everything on requests nobody is waiting for, and goodput (the work that succeeds and is still wanted) falls close to zero. Chapter 22, on cascading failure, is harsher. Five replicas of a service each run at 80% CPU, apparently with a fifth of their capacity to spare. One dies, and its load spreads over the other four, which now sit at 100%. Latency rises and clients retry. The scheduler checks each replica's health, gets no timely answer from two that are merely swamped, declares them dead and kills them. The last two now face 200%. Repair the first replica and put it back, and it is crushed the moment it comes up. Eighty percent utilization, it turns out, means "can survive losing one."</p>
+<p>The chapter names two properties. It is nonlinear: past some line there is a cliff. And it is self-sustaining: removing the trigger is not enough, because what drives the system now is not user traffic but retries, backed-up queues and freshly restarted, empty caches.</p>
+<p>Several engineering rules grow out of this. Load tests should push past failure and keep going, and should check specifically whether the service climbs back on its own once load returns to normal. Many do not, and the source page calls that the very definition of a cascading failure. The standard rescue is the "big red button": cut all traffic, then let it back in a small batch at a time. When Amazon recovered Kinesis in 2020 it added only a few hundred servers an hour. Retries need a budget. Three retries per layer across three layers multiplies load 27 times; keep each client's retries under 10% of its requests, and the total amplification stays near 1.1.</p>
+<div class="source"><b>Source pages →</b> why capacity should be measured in CPU rather than queries per second, the adaptive throttling formula max(0,(requests−K×accepts)/(requests+1)), the four request criticality levels: <a href="/chapter-deepread/sre-ch21-handling-overload-book33.html">Chapter Deep-Read · SRE Ch. 21, Handling Overload</a> · how the four kinds of resource exhaustion ignite one another, why bimodal latency fools the average, the tenfold cold-cache shock, the full AWS Kinesis and Roblox timelines: <a href="/chapter-deepread/sre-ch22-addressing-cascading-failures-book34.html">Chapter Deep-Read · SRE Ch. 22, Addressing Cascading Failures</a> · trade-offs among circuit breakers, backoff with jitter, bulkheads and graceful degradation: <a href="/system-design/reliability-day23.html">System Design · Reliability (Day 23)</a></div>
+</section>
+<section class="sec">
+<h2>The body: a curve that slides, and a line someone drew on it</h2>
+<p>The health and longevity site's issue on metabolism describes a different kind of threshold. Lab reports flag "prediabetes" only when HbA1c (a measure of average blood sugar over the previous two or three months) reaches 5.7%, and by then the beta cells that make insulin have often lost more than half their function. For ten to fifteen years before that, the body keeps blood sugar in range by pouring out more insulin, and blood sugar alone shows nothing.</p>
+<p>The page does its own cross-disciplinary comparison and covers both halves of it. What matches: in an oral glucose tolerance test the insulin peak arrives later, and a continuous glucose monitor shows bigger swings, much like a system that recovers slowly and wobbles widely as it nears collapse. What does not: ecosystems often flip suddenly at a tipping point, whereas beta-cell function drains away over years, and the diagnostic line is drawn by people. The same page notes that between 5.0% and 5.6% HbA1c, cardiovascular events already rise steadily with the number.</p>
+<p>The cardiovascular issue adds a sharper contrast. Complexity science says fluctuations grow as a system nears a tipping point. Yet the danger sign in heart rhythm is falling variability; a healthy heartbeat is supposed to wobble. The same "more wobble" is an alarm in one system and a sign of health in another.</p>
+<p>The complexity science site reads depression as a system with two stable states. The depressed state has its own maintenance loop (disrupted sleep, rumination, withdrawal), so it needs no continuing blow; someone just out of it sits in a shallow valley, where a small push sends her back. The source notes that this is contested and the evidence indirect.</p>
+<div class="source"><b>Source pages →</b> how to order the three metabolic tests and compute HOMA-IR yourself, ApoB versus LDL-C, visceral fat drift around menopause, Canguilhem's <i>The Normal and the Pathological</i>: <a href="/health-longevity/metabolic-day4.html">Health &amp; Longevity · Metabolic Health (Day 4)</a> · coronary calcium scores, Lp(a), home blood pressure and masked hypertension, why HRV is compared only with your own seven-day average: <a href="/health-longevity/cardiovascular-day5.html">Health &amp; Longevity · Cardiovascular Longevity (Day 5)</a></div>
+</section>
+<section class="sec">
+<h2>Crowds: a table of thresholds</h2>
+<p>The mental models site's issue on the diffusion of innovations covers tipping points. The sociologist Mark Granovetter's threshold model says that each person carries a number: how many others must act before I join. Whether something takes off depends on whether those thresholds link end to end into a chain. What matters is the distribution, not the average. If a single person's threshold sits one notch too high, the chain can break right there, so the same crowd and the same idea can catch fire or fizzle. The source puts this under the same mathematics as an epidemic's reproduction number and percolation: below critical mass, each adoption fails to trigger enough of the next, and the thing dies out.</p>
+<p>The history site's issue on modern revolutions cites the same model in its cross-disciplinary notes: Europe's fifty or so revolutions of 1848 look as if the telegraph had wired each city's threshold distribution into one network. The same page's conclusion is restrained, though. Varennes turned on the king's own convictions and 1848 on the loyalty of the armies; those are structure. October 1917 turned on one man's will and a vote of ten to two. Structure shapes the odds, and real forks in the road still exist.</p>
+<p>The issue on the collapse of empires reaches nearly the same sentence: structure decides whether a state becomes brittle; chance decides when it shatters and into what. Rome's foundations were long overdrawn; the battle of Adrianople in 378 decided the moment it gave way.</p>
+<div class="source"><b>Source pages →</b> early adopters and the chasm, the bowling-alley strategy, why the second derivative has already turned negative at the S-curve's inflection: <a href="/mental-models/innovation-diffusion-day60.html">Mental Models · Diffusion of Innovations (Day 60)</a> · Toussaint Louverture's cane fields, the crown the Frankfurt Parliament offered and Prussia refused, "dual power" and split-brain in distributed systems: <a href="/history/revolutions-day59.html">History · The Genes of Modern Revolution (Day 59)</a> · how the Ottoman and Soviet empires ended, a core that no longer wants to pay for empire, who picks up the pieces: <a href="/history/empire-collapse-day15.html">History · The Rise and Fall of Empires (Day 15)</a></div>
+</section>
+<section class="sec">
+<h2>The shared skeleton: a bowl getting shallower</h2>
+<p>What joins these scenes is the complexity science site's issue on bifurcations. Picture the system's current state as a ball resting at the bottom of a valley. Kick it and it rolls back; in dynamics, that is all "stable" means. Meanwhile some outside condition is slowly pushed in one direction, such as the yearly nutrient load into a lake or the request rate a service receives. The source calls such a quantity the driver. As the driver rises, the valley gets shallower, while the ball stays at the bottom, looking just as it did five years ago. At some value the valley and the ridge beside it merge and vanish. That moment is the fold point. The ball is not pushed out. The ground under it is gone, so it rolls into another valley.</p>
+<p>Before the fold there are often two valleys at once, which is called bistability: under the same outside conditions the lake can be clear or murky, depending on which valley it fell into. Each state is held in place by its own positive feedback loop. In the murky lake, more algae means less light, the plants die, wind stirs up the bottom mud, and the water gets murkier. In the data center, timeouts bring retries, retries bring load, and load brings more timeouts. The contents of the two loops have nothing in common, and their shape is identical: the result of one failure becomes the cause of the next. The SRE chapter offers exactly that sentence as its test for any design.</p>
+<p>Bistability opens two routes to a jump. Either the driver flattens the valley and the system has no choice, or the valley is still there and one shock is big enough to throw the ball over the ridge. The coral reefs off Jamaica's north coast took both. Decades of overfishing made the valley shallow; a hurricane in 1980 and a mass die-off of sea urchins in 1983 threw the ball over, and coral cover fell from about half to single digits. The empire issue's line, structure decides brittleness and chance decides the moment, maps onto these two routes: structure sets how deep the valley is, and chance is the kick.</p>
+<p>One step further is hysteresis. The fold you hit going up and the fold you hit coming down are in different places, call them F₁ and F₂, and F₂ is often far to the left. The lake crosses F₁ and turns murky; cutting nutrients back to just below F₁ does nothing, because the murky state is stable there too. Only past F₂ does it come back. "The trigger is long gone, so why is it still broken?" is no paradox in a system with hysteresis. It is the definition. The physics site uses the same string of words for first-order transitions: hysteresis, metastability, waiting for a seed, and then finishing in one rush.</p>
+<svg font-family="-apple-system,'Helvetica Neue',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 470" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#6a7080"/></marker><marker id="ahp" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#c4b8ff"/></marker></defs>
+<rect x="20" y="14" width="680" height="262" rx="12" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)"/>
+<line x1="70" y1="250" x2="660" y2="250" stroke="#4a5068" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="70" y1="250" x2="70" y2="40" stroke="#4a5068" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="664" y="268" fill="#8a90a8" font-size="12" text-anchor="end">Driver (nutrient load / request rate) →</text>
+<text x="80" y="36" fill="#8a90a8" font-size="12">System state</text>
+<path d="M90,70 C250,74 400,88 470,118" fill="none" stroke="#00d4ff" stroke-width="2.6"/>
+<path d="M470,118 C505,135 470,170 380,190 C300,206 255,212 250,222" fill="none" stroke="#6a7080" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M250,222 C330,226 480,230 640,232" fill="none" stroke="#ff6ec4" stroke-width="2.6"/>
+<line x1="470" y1="126" x2="470" y2="220" stroke="#c4b8ff" stroke-width="1.6" marker-end="url(#ahp)"/>
+<line x1="250" y1="214" x2="250" y2="82" stroke="#c4b8ff" stroke-width="1.6" marker-end="url(#ahp)"/>
+<circle cx="470" cy="118" r="4" fill="#c4b8ff"/>
+<circle cx="250" cy="222" r="4" fill="#c4b8ff"/>
+<text x="480" y="106" fill="#c4b8ff" font-size="13" font-weight="700">F₁ push up to here: it jumps</text>
+<text x="262" y="246" fill="#c4b8ff" font-size="13" font-weight="700">F₂ to recover, back off this far</text>
+<text x="100" y="58" fill="#00d4ff" font-size="12.5">Good valley: clear water · healthy service</text>
+<text x="680" y="214" fill="#ff6ec4" font-size="12" text-anchor="end">Bad valley: murky · retry storm</text>
+<text x="360" y="152" fill="#8a90a8" font-size="11.5" text-anchor="middle">Dashed: the ridge, real but unstable</text>
+<text x="82" y="268" fill="#8a90a8" font-size="11.5">Between F₂ and F₁: same driver, two stable states</text>
+<text x="40" y="306" fill="#c4b8ff" font-size="13" font-weight="700">System</text>
+<text x="120" y="306" fill="#c4b8ff" font-size="13" font-weight="700">Loop that holds the bad state</text>
+<text x="420" y="306" fill="#c4b8ff" font-size="13" font-weight="700">Way back (not just removing the cause)</text>
+<line x1="30" y1="316" x2="690" y2="316" stroke="rgba(255,255,255,0.12)"/>
+<text x="40" y="342" fill="#e4e6eb" font-size="12.5">Lake</text>
+<text x="120" y="342" fill="#a8b0c0" font-size="11.5">algae → less light → plants die → mud stirs → murkier</text>
+<text x="420" y="342" fill="#a8b0c0" font-size="11.5">nutrients far below the break point + remove fish</text>
+<text x="40" y="376" fill="#e4e6eb" font-size="12.5">Servers</text>
+<text x="120" y="376" fill="#a8b0c0" font-size="11.5">timeouts → retries → more load → more timeouts</text>
+<text x="420" y="376" fill="#a8b0c0" font-size="11.5">cut all traffic + let it back in small batches</text>
+<text x="40" y="410" fill="#e4e6eb" font-size="12.5">Bank</text>
+<text x="120" y="410" fill="#a8b0c0" font-size="11.5">fear others withdraw → all withdraw → it fails</text>
+<text x="420" y="410" fill="#a8b0c0" font-size="11.5">deposit insurance: removes the run equilibrium</text>
+<text x="360" y="452" fill="#6a7080" font-size="11" text-anchor="middle">Schematic, not measured data. Rows from the complexity science site (lake, bank) and the chapter deep-reads (servers)</text>
+</svg>
+<p>The sketch also hides an early warning. Before the fold the ball barely moves; what changes is how quickly it returns after a nudge. The shallower the valley, the slower the return. This is critical slowing down. The complexity site's issue on early warning reduces it to one line: next reading = α × this reading + a little random push, where α is the share of today's deviation still left tomorrow. As α creeps toward 1, neighboring readings grow more alike (lag-1 autocorrelation rises) and the swings widen by 1/√(1−α²).</p>
+<p>The connection is real because it has made predictions common sense would not, and they were tested. In 2011 a team spent three years adding largemouth bass to Peter Lake in Wisconsin, deliberately pushing its food web toward a flip, while leaving a neighboring lake alone as a control. More than a year before the food web actually flipped, variance and autocorrelation in the manipulated lake had started to rise. That one line of algebra knows nothing about fish, algae or plankton. The Dutch rescue works the same way. Managers pushed nutrients far below the level at which the lakes broke, and at the same time removed large numbers of the fish that eat zooplankton, so the zooplankton could eat the algae. That kicked the lakes over the ridge. What does catching fish have to do with phosphorus? Nothing, if you only look at the cause. In a two-valley picture, it simply moves the ball into the other valley's basin of attraction, the set of starting points that end up in that valley.</p>
+<p>The source gives the reason it reaches so far: slowing down, variance and autocorrelation depend only on how a system behaves when linearized near equilibrium, not on its mechanism. Whenever there is a ball in a slowly flattening valley, the calculation yields the same quantities.</p>
+<div class="source"><b>Source pages →</b> snap-through buckling and design codes, hysteresis in perception and why psychophysics measures thresholds in both directions, Mencius's Ox Mountain, why relapse needs no new blow, what "recovery" means with more than two stable states: <a href="/complexity-science/bifurcation-tipping-topic10.html">Complexity Science · Bifurcation and Tipping Points (Topic 10)</a> · the 2012 cyanobacteria experiment, how spatial variance can stand in for years of time series, window length and detrending as free parameters, why tapping a bridge often measures the weather: <a href="/complexity-science/critical-slowing-down-topic36.html">Complexity Science · Critical Slowing Down and Early Warning (Topic 36)</a></div>
+</section>
+<section class="sec">
+<h2>What the connection buys</h2>
+<p>When the mechanism travels with the word, what arrives is a set of conclusions already worked out, not just a metaphor. Several sites take away something new.</p>
+<h3>The data center gets "how far back"</h3>
+<p>The rules SRE assembled from postmortems each find a place in the two-valley picture. "Does it recover once load returns to normal?" tests for hysteresis. "Big red button, then slow ramp" kicks the ball over the ridge, the same move as the Dutch fish removal. The picture adds more. Use two thresholds, one to trip and one to recover, with the recovery threshold clearly lower; Schmitt triggers in electronics, autoscalers and circuit breakers (switches that stop calling a dependency once it fails too often) all use this trick. Give every degradation plan a column for "how far back do we have to go," and assume the answer is below where the trouble started. And do not write the recovery criterion as "error rate back to normal." Error rate is a state, and it can look normal while the loop is still running. Watch in-flight requests and the share of traffic that is retries.</p>
+<p>The bank row lends one more ruler. In the economists Douglas Diamond and Philip Dybvig's 1983 model, deposit insurance works not because it holds enough money but because it removes the bank-run equilibrium, which is why it rarely pays out. Hence the complexity site's question for any rescue: does it change the amount of resources or the structure of the equilibria? One that only adds resources has to keep adding them. Read a retry budget with that ruler (my reading from putting the pages side by side; neither says it): it adds no machines, yet it closes the path where more retries mean more slowness.</p>
+<h3>Medicine gets "measure the slope"</h3>
+<p>The slowing-down issue cites a 1999 study of 2,428 people in the New England Journal of Medicine. Those whose heart rate fell by 12 beats or fewer in the first minute after exercise had a six-year death rate of 19%, against 5% for those who recovered normally. What was measured was not how high the heart rate was but how fast it came back after a standard disturbance. The two-valley reading of depression gives maintenance treatment a concrete goal: not just clearing symptoms, which are a state, but holding the person well away from the fold. That would explain why stopping medication as soon as symptoms clear raises relapse rates sharply. The source discounts this, and so should we: whether depression is truly bistable is still disputed.</p>
+<p>The cardiovascular contrast warns medicine not to point this tool anywhere it likes. The first trap on the early-warning issue's list is the wrong variable: slowing down shows up only in quantities coupled to the direction losing stability. Falling heart-rate variability being bad news does not refute the theory; it just is not measuring rebound in that direction.</p>
+<h3>Crowds and history get distributions, and an arithmetic problem</h3>
+<p>The threshold model swaps "how angry are people on average" for "how are thresholds spread, and at which notch does the chain break," and the mental models site concludes that you should first pile up density past critical mass in one small network. The complexity site turns the historian's "critical juncture" into a checklist: near a fold, with both outcomes able to sustain themselves, and with institutions that do not snap back when conditions are restored. A juncture is then identified by what could not be undone afterwards, not by how dramatic it looked at the time.</p>
+<p>The most useful import may be the early-warning issue's arithmetic. Transitions are rare. An alarm with 75% sensitivity and a 10% false-positive rate, in a setting where transitions seldom happen, is right only about 13% of the time it sounds. The scholar Roberta Wohlstetter's 1962 study of Pearl Harbor reached the same result in history: the warning signs were all there beforehand, buried among just as many signals pointing elsewhere. The bottleneck was the base rate and the cost of responding, not sensitivity. So early warnings should trigger only cheap, reversible actions, and the sturdier move is often to raise reversibility, so that a transition costs less when it comes.</p>
+<div class="source"><b>Source pages →</b> Schmitt triggers and the "how far back" column, why deposit insurance rarely pays out, the three tests for a critical juncture and why in history they can only organize a narrative: <a href="/complexity-science/bifurcation-tipping-topic10.html">Complexity Science · Bifurcation and Tipping Points (Topic 10)</a> · the full derivation of the 13% figure, the plight of the physician Bian Que's eldest brother, how a warning indicator gets smoothed away once people are judged on it: <a href="/complexity-science/critical-slowing-down-topic36.html">Complexity Science · Critical Slowing Down and Early Warning (Topic 36)</a></div>
+</section>
+<section class="sec">
+<h2>The break: two packages, and only one travels</h2>
+<p>Go back to the physics site's line and you can see what "critical" carries from site to site: two packages.</p>
+<p>The first is the fold package: folds, bistability, hysteresis, critical slowing down. It asks for little: a slowly pushed driver, a loop that holds the bad state in place, and linear behavior near equilibrium. The complexity site's derivation uses nothing but a ball and a valley from start to finish, never a number of particles tending to infinity, so a single lake or a five-replica service fits inside it. Everything borrowed above came from it.</p>
+<p>The second is the critical-point package: universality classes, critical exponents, the renormalization group, details washed out exactly. It is the most valuable part of the physics, and its conditions are much stricter: an order parameter, a diverging correlation length, a set of exponents that different systems reproduce independently and that satisfy the scaling relations among themselves, and a system large enough to count as infinite. The physics page is blunt: a first-order transition cannot open this package at all. Calling any steep stretch of a training curve a "phase transition" is just rhetoric. "The brain runs at criticality" is a strong hypothesis, not a settled result. And "operating at the critical point is optimal" quietly swaps a descriptive concept for a normative recommendation; a system truly sitting at the critical point can be flipped entirely by a little noise.</p>
+<p>The common fault in business and history writing about "tipping points" is to borrow the second package's prestige to sell the first package's story, or to open neither and borrow only the shape. The complexity site recalls that this trade crashed once: 1970s catastrophe theory was applied wholesale to prison riots and market crashes until a 1977 critique in Nature largely ended the craze. The mathematics was fine. The applications named no driver, no measurable state and no prediction that could fail.</p>
+<p>So the tests can be lined up as three gates, taken in order:</p>
+<svg font-family="-apple-system,'Helvetica Neue',sans-serif" style="height:auto;display:block;margin:24px 0" viewBox="0 0 720 600" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#6a7080"/></marker></defs>
+<rect x="30" y="20" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="50" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">① Can you name the driver and the state?</text>
+<text x="220" y="74" fill="#a8b0c0" font-size="12" text-anchor="middle">What each one is, and in what units</text>
+<rect x="470" y="26" width="220" height="60" rx="10" fill="rgba(255,110,196,0.08)" stroke="rgba(255,110,196,0.45)"/>
+<text x="580" y="52" fill="#ff9ed8" font-size="13" font-weight="700" text-anchor="middle">Rhetoric: the shape only</text>
+<text x="580" y="73" fill="#a8b0c0" font-size="11.5" text-anchor="middle">what sank catastrophe theory</text>
+<text x="440" y="48" fill="#8a90a8" font-size="12" text-anchor="middle">No</text>
+<line x1="410" y1="56" x2="466" y2="56" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="114" fill="#8a90a8" font-size="12" text-anchor="middle">Yes</text>
+<line x1="220" y1="120" x2="220" y2="146" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="150" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="180" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">② Is there evidence in both directions?</text>
+<text x="220" y="204" fill="#a8b0c0" font-size="12" text-anchor="middle">Back the driver off: did the state return?</text>
+<rect x="470" y="156" width="220" height="60" rx="10" fill="rgba(255,110,196,0.08)" stroke="rgba(255,110,196,0.45)"/>
+<text x="580" y="182" fill="#ff9ed8" font-size="13" font-weight="700" text-anchor="middle">Just a steep response</text>
+<text x="580" y="203" fill="#a8b0c0" font-size="11.5" text-anchor="middle">diagnostic cutoffs, one-way history</text>
+<text x="440" y="178" fill="#8a90a8" font-size="12" text-anchor="middle">No</text>
+<line x1="410" y1="186" x2="466" y2="186" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="244" fill="#8a90a8" font-size="12" text-anchor="middle">Yes</text>
+<line x1="220" y1="250" x2="220" y2="276" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="280" width="660" height="84" rx="10" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.45)"/>
+<text x="360" y="310" fill="#7dd8f0" font-size="14" font-weight="700" text-anchor="middle">The fold package opens</text>
+<text x="360" y="334" fill="#c9cede" font-size="12" text-anchor="middle">Hysteresis · separate trip and recovery thresholds · back off below where it broke · move the ball, not just the driver</text>
+<text x="360" y="354" fill="#c9cede" font-size="12" text-anchor="middle">Slowing-down alarms usable, but do the base-rate arithmetic and attach only cheap, reversible actions</text>
+<text x="220" y="386" fill="#8a90a8" font-size="12" text-anchor="middle">Want more?</text>
+<line x1="220" y1="392" x2="220" y2="418" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="422" width="380" height="72" rx="10" fill="rgba(123,97,255,0.10)" stroke="rgba(123,97,255,0.5)"/>
+<text x="220" y="452" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">③ Order parameter and repeatable exponents?</text>
+<text x="220" y="476" fill="#a8b0c0" font-size="12" text-anchor="middle">Does correlation length diverge? Is it big enough?</text>
+<rect x="470" y="428" width="220" height="60" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.25)"/>
+<text x="580" y="454" fill="#e4e6eb" font-size="13" font-weight="700" text-anchor="middle">Stop here</text>
+<text x="580" y="475" fill="#a8b0c0" font-size="11" text-anchor="middle">no universality, no "optimal at criticality"</text>
+<text x="440" y="450" fill="#8a90a8" font-size="12" text-anchor="middle">No</text>
+<line x1="410" y1="458" x2="466" y2="458" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<text x="220" y="516" fill="#8a90a8" font-size="12" text-anchor="middle">Yes</text>
+<line x1="220" y1="522" x2="220" y2="548" stroke="#6a7080" stroke-width="1.4" marker-end="url(#ah2)"/>
+<rect x="30" y="552" width="380" height="40" rx="10" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.45)"/>
+<text x="220" y="577" fill="#7dd8f0" font-size="13" font-weight="700" text-anchor="middle">Critical-point package: classes, exponents, RG</text>
+</svg>
+<p>Run a few claims that actually appear on these sites through the gates. A cascading failure passes the first two: the driver is request rate and utilization, the state is in-flight requests and retry share, and the SRE load test is itself a two-way observation. It stops outside the second package; talk of exponents means nothing there. The Dutch lakes pass the first two gates as well.</p>
+<p>HbA1c at 5.7% stops at the second gate. Beta-cell function drains away over years, risk is already rising steadily between 5.0% and 5.6%, and the diagnostic line is a mark drawn on a continuous curve, not the place where a valley disappears. The metabolic page can still read the insulin curve with slowing-down eyes, measuring how much compensation is left; the model tier is enough for that. Just do not promise a flip along with it.</p>
+<p>The year 1848 and the "critical juncture" get stuck between the first and second gates. The threshold model itself is well defined, but history has no parameter you can push back and forth, and no independently measured driver, so bistability in history is nearly unfalsifiable. The complexity site's verdict: you can borrow the structure of the test, above all "screen by irreversibility, not by drama," but not its power to test. The history site itself writes "as if," which is an honest borrowing. So is the mental models site's threshold card: it borrows a clearly defined model, its advice to build local density follows from that model, and it never poses as a law of physics.</p>
+<p>"Our team culture went through a phase transition" fails the first gate. "The brain runs at criticality" waits at the third, where the physics page files it as a strong hypothesis, not a settled result.</p>
+<p>Three discounts come attached, all from the source pages. First, gradual change is the default: a 2020 synthesis of ecological response data found no general, transferable thresholds, so bistability is what needs proving. Second, "irreversible" needs a timescale: decades for shallow lakes, centuries for forests, millennia for ice sheets. Third, some transitions give no warning in principle. A transition kicked over by noise shows no slowing down, and none can be found before the abrupt warmings of the last ice age, when temperatures jumped by more than ten degrees within decades. Systems that sit near criticality all the time, like the Earth's crust, have no fold being approached at all.</p>
+<p>Discounts are not disclaimers. The complexity site's last point hardens the first package: for reversible things, weak evidence is a reason to wait; for a system with real hysteresis, weak evidence means you cannot fix it afterwards, so it is a reason to act early.</p>
+<div class="source"><b>Source pages →</b> three equally consistent readings of one abrupt jump, the cold water of Hillebrand et al. 2020, the full story of the 1977 catastrophe theory dispute: <a href="/complexity-science/bifurcation-tipping-topic10.html">Complexity Science · Bifurcation and Tipping Points (Topic 10)</a> · noise-induced and rate-induced transitions, the 2025 correction to the 2023 Atlantic overturning circulation warning paper, Haicheng and Tangshan: <a href="/complexity-science/critical-slowing-down-topic36.html">Complexity Science · Critical Slowing Down and Early Warning (Topic 36)</a> · why "optimal at criticality" is abused, and why mean-field theory becomes right above four dimensions: <a href="/physics/phase-transitions-criticality-day33.html">Physics · Phase Transitions and Criticality (Day 33)</a></div>
+</section>
+<section class="sec">
+<h2>Closing: three tiers of use</h2>
+<p>When "critical" comes up, sort it by what you actually hold.</p>
+<p>If you can count it, treat it as measurement. Utilization, retry share and in-flight requests; time back to baseline after disturbances of the same size; heart-rate recovery after exercise; variance and autocorrelation in high-frequency data; and, in physics, a set of critical exponents that constrain one another. This tier can feed decisions directly if you sample fast enough; monthly averages erase slowing-down signals.</p>
+<p>If you can state the mechanism, treat it as a model: the fold family, threshold distributions, the bank run's two equilibria, depression read as bistable (dispute attached). This tier gives direction and contingency plans: back off further, consider moving the ball, judge recovery by the loop, not the state.</p>
+<p>If you have neither, admit it is rhetoric. "A phase transition is under way," "the industry has reached its tipping point": in copy selling growth, weight loss or organizational change, most such phrases name no driver, and nobody has backed the conditions off to look. Rhetoric is no crime. Just do not let it talk you into a decision of the "there's no going back anyway" kind.</p>
+</section>
+<section class="sec">
+<h2>Ten takeaways</h2>
+<ol class="takeaways">
+<li>The physics site separates two transitions: first-order ones jump and carry latent heat and hysteresis; continuous ones slide to zero with a diverging correlation length.</li>
+<li>Universality gives water's liquid-gas critical point and a uniaxial magnet the same critical exponents, but first-order transitions lack a diverging correlation length and so lack universality.</li>
+<li>SRE defines cascading failure as failure sustained by positive feedback: five replicas at 80% CPU can survive losing only one, and removing the trigger does not restore them.</li>
+<li>In a saddle-node bifurcation the driver flattens the valley holding the stable state, forcing a jump, even though nothing unusual happens to the driver at that moment.</li>
+<li>Hysteresis puts the upward and downward folds in different places, so a murky shallow lake clears only when nutrients fall far below the level at which it broke.</li>
+<li>Critical slowing down makes recovery sluggish near a fold; the Peter Lake experiment saw variance and autocorrelation rise more than a year before its food web flipped.</li>
+<li>Removing fish from Dutch lakes and cutting all traffic before slowly restoring it to servers both move the system into the good basin rather than merely removing the cause.</li>
+<li>When transitions are rare, an alarm with 75% sensitivity and 10% false positives is right only about 13% of the time, so early warnings suit only cheap, reversible actions.</li>
+<li>The fold package needs only a slow driver, a self-sustaining loop and two-way evidence; universality and exponents also need an order parameter, repeatable exponents and a large system.</li>
+<li>HbA1c's 5.7% cutoff is a line drawn on a continuous risk curve, not a fold, and historians' critical junctures can borrow the structure of the test but not its testing power.</li>
+</ol>
+</section>
+<footer>
+<a href="/index.en.html">← BigCat's Learning Hub</a> · <a href="/synthesis/index.en.html">Synthesis</a>
+</footer>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+</body></html>

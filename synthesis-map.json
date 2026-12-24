@@ -569,6 +569,44 @@
         "音乐战栗",
         "审美情绪"
       ]
+    },
+    {
+      "id": "syn-16",
+      "slug": "criticality",
+      "title_zh": "临界：退回原处也回不来，和一个只在无穷大里才有的折点",
+      "title_en": "Criticality: Back Where You Started and Still Broken, and a Sharp Edge That Exists Only at Infinity",
+      "genre": "A",
+      "published": "2026-12",
+      "pages": {
+        "zh": "/synthesis/criticality.html",
+        "en": "/synthesis/criticality.en.html"
+      },
+      "sources": [
+        "/chapter-deepread/sre-ch21-handling-overload-book33.html",
+        "/chapter-deepread/sre-ch22-addressing-cascading-failures-book34.html",
+        "/complexity-science/bifurcation-tipping-topic10.html",
+        "/complexity-science/critical-slowing-down-topic36.html",
+        "/health-longevity/cardiovascular-day5.html",
+        "/health-longevity/metabolic-day4.html",
+        "/history/empire-collapse-day15.html",
+        "/history/revolutions-day59.html",
+        "/mental-models/innovation-diffusion-day60.html",
+        "/physics/more-is-different-day32.html",
+        "/physics/phase-transitions-criticality-day33.html",
+        "/system-design/reliability-day23.html"
+      ],
+      "keywords": [
+        "临界",
+        "相变",
+        "临界点",
+        "折点",
+        "双稳态",
+        "滞后",
+        "临界慢化",
+        "级联失效",
+        "引爆点",
+        "普适性"
+      ]
     }
   ]
 }
